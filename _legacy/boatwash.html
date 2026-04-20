@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Boat Wash LLC — Keep Your Boat Looking New for a Lifetime</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500;1,700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* ── TOKENS ───────────────────────────────────────────────── */
+  :root {
+    --navy:   #17110f;
+    --deep:   #090807;
+    --water:  #261712;
+    --teal:   #ff7936;
+    --foam:   #f5ede6;
+    --cream:  #fbf4ee;
+    --sand:   #d8b39a;
+    --white:  #ffffff;
+    --text:   #1d1714;
+    --muted:  #7d685a;
+    --ff-head: 'Bebas Neue', Impact, sans-serif;
+    --ff-body: 'Manrope', sans-serif;
+    --ff-script: 'Cormorant Garamond', Georgia, serif;
+    --ease:   cubic-bezier(.25,.46,.45,.94);
+  }
+
+  /* ── RESET ────────────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--ff-body);
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at top left, rgba(255,121,54,.07), transparent 28%),
+      linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.55));
+  }
+  img { display: block; max-width: 100%; }
+  a { text-decoration: none; color: inherit; }
+
+  /* ── NAV ─────────────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: transparent;
+    transition: background .4s var(--ease), box-shadow .4s var(--ease), border-color .4s var(--ease);
+    border-bottom: 1px solid transparent;
+  }
+  nav.scrolled {
+    background: rgba(9,8,7,.9);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 2px 30px rgba(0,0,0,.3);
+    border-bottom-color: rgba(255,121,54,.24);
+  }
+  .nav-logo {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .nav-logo img {
+    display: block;
+    width: auto;
+    height: 50px;
+  }
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+  .nav-links a {
+    font-size: .85rem;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.75);
+    transition: color .25s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    background: var(--teal);
+    color: var(--white) !important;
+    padding: .55rem 1.4rem;
+    border-radius: 999px;
+    font-weight: 500 !important;
+    transition: background .25s !important;
+  }
+  .nav-cta:hover { background: #e96728 !important; }
+
+  /* ── HERO ────────────────────────────────────────────────── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex; align-items: center;
+    overflow: hidden;
+    background: var(--deep);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px),
+      linear-gradient(180deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size: 22px 22px;
+    opacity: .28;
+    pointer-events: none;
+  }
+
+  /* animated water background */
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 60% 80%, rgba(255,121,54,.16) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 80% at 20% 40%, rgba(255,121,54,.18) 0%, transparent 60%),
+      linear-gradient(175deg, #090807 0%, #17110f 45%, #281712 100%);
+    overflow: hidden;
+  }
+  /* subtle ripple rings */
+  .ripple {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(255,121,54,.15);
+    animation: rippleExpand 8s linear infinite;
+    pointer-events: none;
+  }
+  .ripple:nth-child(1) { width: 400px; height: 400px; bottom: 5%; right: 10%; animation-delay: 0s; }
+  .ripple:nth-child(2) { width: 650px; height: 650px; bottom: 5%; right: 10%; animation-delay: 2.5s; }
+  .ripple:nth-child(3) { width: 900px; height: 900px; bottom: 5%; right: 10%; animation-delay: 5s; }
+  @keyframes rippleExpand {
+    0%   { transform: scale(.6); opacity: .6; }
+    100% { transform: scale(1.2); opacity: 0; }
+  }
+
+  /* diagonal graphic boat silhouette via SVG bg */
+  .hero-boat-svg {
+    position: absolute;
+    right: -60px; bottom: -20px;
+    width: 55vw; max-width: 820px;
+    opacity: .045;
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative; z-index: 2;
+    max-width: 1200px; margin: 0 auto;
+    padding: 0 4rem;
+    padding-top: 8rem;
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 680px) minmax(320px, 460px);
+    align-items: center;
+    gap: 3.5rem;
+  }
+  .hero-copy {
+    position: relative;
+    z-index: 2;
+  }
+  .hero-media {
+    position: relative;
+    z-index: 2;
+    justify-self: end;
+    width: min(100%, 460px);
+  }
+  .hero-media::before {
+    content: '';
+    position: absolute;
+    inset: -18px 18px 18px -18px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 28px;
+    pointer-events: none;
+  }
+  .hero-media::after {
+    content: '';
+    position: absolute;
+    inset: auto -28px -22px 30%;
+    height: 120px;
+    background: radial-gradient(circle, rgba(255,121,54,.28) 0%, transparent 72%);
+    filter: blur(10px);
+    pointer-events: none;
+  }
+  .hero-photo-frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 28px;
+    aspect-ratio: 4 / 5;
+    box-shadow: 0 32px 80px rgba(0,0,0,.35);
+    background: rgba(255,255,255,.04);
+  }
+  .hero-photo-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(9,8,7,.05) 0%, rgba(9,8,7,.08) 35%, rgba(9,8,7,.42) 100%),
+      linear-gradient(135deg, rgba(255,121,54,.18) 0%, transparent 55%);
+    pointer-events: none;
+  }
+  .hero-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 64% center;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    color: var(--teal);
+    border: 1px solid rgba(255,121,54,.35);
+    background: rgba(255,121,54,.08);
+    padding: .45rem 1rem;
+    border-radius: 999px;
+    margin-bottom: 2rem;
+    animation: fadeUp .8s var(--ease) both;
+  }
+  .hero h1 {
+    font-family: var(--ff-script);
+    font-size: clamp(4.4rem, 9vw, 8.2rem);
+    font-weight: 700;
+    color: var(--teal);
+    line-height: .9;
+    max-width: 680px;
+    letter-spacing: -.03em;
+    animation: fadeUp .8s var(--ease) .15s both;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: rgba(255,255,255,.92);
+  }
+  .hero-sub {
+    margin-top: 1.75rem;
+    font-size: 1rem;
+    font-weight: 400;
+    color: rgba(255,255,255,.68);
+    max-width: 500px;
+    line-height: 1.85;
+    animation: fadeUp .8s var(--ease) .3s both;
+  }
+  .hero-actions {
+    margin-top: 2.75rem;
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp .8s var(--ease) .45s both;
+  }
+  .btn-primary {
+    display: inline-block;
+    background: var(--teal);
+    color: var(--white);
+    padding: .95rem 2.35rem;
+    border-radius: 999px;
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    transition: background .25s, transform .2s, box-shadow .25s;
+  }
+  .btn-primary:hover { background: #e96728; transform: translateY(-2px); box-shadow: 0 16px 30px rgba(255,121,54,.28); }
+  .btn-outline {
+    display: inline-block;
+    border: 1px solid rgba(255,121,54,.35);
+    color: rgba(255,255,255,.88);
+    background: rgba(255,121,54,.08);
+    padding: .95rem 2.2rem;
+    border-radius: 999px;
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    transition: border-color .25s, color .25s, background .25s;
+  }
+  .btn-outline:hover { border-color: rgba(255,121,54,.7); color: var(--white); background: rgba(255,121,54,.16); }
+
+  .hero-stats {
+    margin-top: 5rem;
+    display: flex; gap: 3rem; flex-wrap: wrap;
+    animation: fadeUp .8s var(--ease) .6s both;
+  }
+  .stat-item { }
+  .stat-num {
+    font-family: var(--ff-head);
+    font-size: 2.6rem;
+    font-weight: 400;
+    color: var(--white);
+    letter-spacing: .03em;
+  }
+  .stat-num span { color: var(--teal); }
+  .stat-label {
+    font-size: .76rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.4);
+    margin-top: .15rem;
+  }
+
+  /* scroll indicator */
+  .scroll-indicator {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: .5rem;
+    color: rgba(255,255,255,.3);
+    font-size: .7rem; letter-spacing: .15em; text-transform: uppercase;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  .scroll-indicator::after {
+    content: '';
+    display: block; width: 1px; height: 40px;
+    background: linear-gradient(to bottom, rgba(255,121,54,.7), transparent);
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ── SECTION UTILITY ─────────────────────────────────────── */
+  section { padding: 7rem 4rem; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-tag {
+    font-size: .72rem; font-weight: 700;
+    letter-spacing: .24em; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: var(--ff-head);
+    font-size: clamp(2.7rem, 5vw, 4.5rem);
+    font-weight: 400;
+    color: var(--navy);
+    line-height: .95;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+  }
+  .section-title.light { color: var(--white); }
+  .divider {
+    width: 48px; height: 3px;
+    background: var(--teal);
+    margin: 1.5rem 0 2rem;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity .7s var(--ease), transform .7s var(--ease);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: .1s; }
+  .reveal-delay-2 { transition-delay: .2s; }
+  .reveal-delay-3 { transition-delay: .3s; }
+  .reveal-delay-4 { transition-delay: .4s; }
+
+  /* ── HOW IT WORKS ────────────────────────────────────────── */
+  .how { background: var(--navy); }
+  .how-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: rgba(255,255,255,.08);
+    margin-top: 4rem;
+    border: 1px solid rgba(255,255,255,.06);
+  }
+  .how-card {
+    background: var(--navy);
+    padding: 2.5rem;
+    position: relative;
+    transition: background .3s, transform .3s;
+  }
+  .how-card:hover { background: rgba(255,121,54,.08); transform: translateY(-4px); }
+  .how-num {
+    font-family: var(--ff-head);
+    font-size: 3.8rem;
+    font-weight: 400;
+    color: rgba(255,121,54,.2);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .how-icon {
+    width: 40px; height: 40px;
+    margin-bottom: 1rem;
+  }
+  .how-card h3 {
+    font-family: var(--ff-head);
+    font-size: 1.5rem;
+    color: var(--white);
+    margin-bottom: .75rem;
+    font-weight: 400;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  .how-card p {
+    font-size: .9rem;
+    color: rgba(255,255,255,.5);
+    line-height: 1.7;
+  }
+
+  /* ── SERVICES ────────────────────────────────────────────── */
+  .services { background: var(--cream); }
+  .services-flex {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 4rem;
+  }
+  .service-card {
+    background: var(--white);
+    border: 1px solid rgba(255,121,54,.12);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: box-shadow .3s, transform .3s;
+  }
+  .service-card:hover { box-shadow: 0 24px 60px rgba(31,17,12,.14); transform: translateY(-6px); }
+  .service-card.featured {
+    grid-column: 1 / -1;
+    display: grid; grid-template-columns: 1.2fr 1fr;
+  }
+  .service-img {
+    height: 240px;
+    background: var(--water);
+    position: relative; overflow: hidden;
+  }
+  .service-card.featured .service-img { height: 100%; min-height: 300px; }
+  .service-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transform: scale(1.02);
+  }
+  /* water shimmer */
+  .service-img::after {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg, rgba(9,8,7,.04) 0%, rgba(9,8,7,.16) 100%),
+      linear-gradient(135deg, rgba(255,121,54,.16) 0%, transparent 60%);
+  }
+  .service-img-icon {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem; opacity: .25;
+  }
+  .service-body { padding: 2rem; }
+  .service-badge {
+    display: inline-block;
+    font-size: .68rem; font-weight: 700;
+    letter-spacing: .15em; text-transform: uppercase;
+    color: var(--teal);
+    border: 1px solid rgba(255,121,54,.28);
+    background: rgba(255,121,54,.08);
+    padding: .32rem .8rem; border-radius: 999px;
+    margin-bottom: 1rem;
+  }
+  .service-body h3 {
+    font-family: var(--ff-head);
+    font-size: 2rem; font-weight: 400;
+    color: var(--navy); margin-bottom: .75rem;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+  }
+  .service-body p {
+    font-size: .92rem; color: var(--muted); line-height: 1.7;
+    margin-bottom: 1.25rem;
+  }
+  .service-list {
+    list-style: none;
+    display: flex; flex-direction: column; gap: .5rem;
+  }
+  .service-list li {
+    display: flex; align-items: center; gap: .6rem;
+    font-size: .87rem; color: var(--text);
+  }
+  .service-list li::before {
+    content: '';
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--teal); flex-shrink: 0;
+  }
+
+  /* ── PRICING ─────────────────────────────────────────────── */
+  .pricing { background: var(--foam); }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 4rem;
+  }
+  .price-card {
+    background: var(--white);
+    border: 1px solid rgba(255,121,54,.12);
+    border-radius: 18px;
+    padding: 2.5rem 2rem;
+    position: relative;
+    transition: box-shadow .3s, transform .3s;
+  }
+  .price-card:hover { box-shadow: 0 16px 40px rgba(0,0,0,.09); transform: translateY(-3px); }
+  .price-card.popular {
+    background: var(--navy);
+    border-color: transparent;
+  }
+  .popular-badge {
+    position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+    background: var(--teal);
+    color: var(--white);
+    font-size: .68rem; font-weight: 700;
+    letter-spacing: .15em; text-transform: uppercase;
+    padding: .3rem 1.1rem; border-radius: 999px;
+  }
+  .price-plan {
+    font-size: .78rem; font-weight: 700;
+    letter-spacing: .2em; text-transform: uppercase;
+    color: var(--teal); margin-bottom: .75rem;
+  }
+  .price-card.popular .price-plan { color: rgba(255,255,255,.5); }
+  .price-amount {
+    font-family: var(--ff-head);
+    font-size: 3rem; font-weight: 400;
+    color: var(--navy);
+    display: flex; align-items: flex-start; gap: .25rem;
+    line-height: 1;
+  }
+  .price-card.popular .price-amount { color: var(--white); }
+  .price-amount sup { font-size: 1.2rem; margin-top: .5rem; }
+  .price-amount small { font-size: .85rem; color: var(--muted); align-self: flex-end; margin-bottom: .25rem; }
+  .price-card.popular .price-amount small { color: rgba(255,255,255,.4); }
+  .price-discount {
+    display: inline-block;
+    background: rgba(255,121,54,.12);
+    color: var(--teal);
+    font-size: .75rem; font-weight: 500;
+    padding: .25rem .8rem; border-radius: 999px;
+    margin-top: .75rem; margin-bottom: 1.5rem;
+  }
+  .price-card.popular .price-discount { background: rgba(255,121,54,.25); }
+  .price-divider { height: 1px; background: rgba(0,0,0,.07); margin-bottom: 1.5rem; }
+  .price-card.popular .price-divider { background: rgba(255,255,255,.1); }
+  .price-features { list-style: none; display: flex; flex-direction: column; gap: .75rem; }
+  .price-features li {
+    display: flex; align-items: center; gap: .75rem;
+    font-size: .88rem; color: var(--text);
+  }
+  .price-card.popular .price-features li { color: rgba(255,255,255,.75); }
+  .check {
+    width: 18px; height: 18px; border-radius: 50%;
+    background: rgba(255,121,54,.15);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .price-card.popular .check { background: rgba(255,121,54,.3); }
+  .check svg { width: 10px; height: 10px; stroke: var(--teal); fill: none; stroke-width: 2.5; }
+  .price-btn {
+    display: block; text-align: center;
+    margin-top: 2rem;
+    padding: .85rem;
+    border-radius: 999px;
+    font-size: .82rem; font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    border: 1px solid rgba(255,121,54,.18);
+    color: var(--text);
+    transition: all .25s;
+  }
+  .price-card.popular .price-btn {
+    background: var(--teal); border-color: transparent; color: var(--white);
+  }
+  .price-btn:hover { background: var(--teal); border-color: transparent; color: var(--white); }
+  .price-card.popular .price-btn:hover { background: #e96728; }
+
+  /* pricing note */
+  .pricing-note {
+    margin-top: 2rem;
+    background: var(--white);
+    border: 1px solid rgba(255,121,54,.12);
+    border-radius: 18px;
+    padding: 1.5rem 2rem;
+    display: flex; align-items: flex-start; gap: 1rem;
+  }
+  .note-icon { color: var(--teal); flex-shrink: 0; margin-top: .1rem; }
+  .pricing-note p { font-size: .88rem; color: var(--muted); line-height: 1.7; }
+  .pricing-note strong { color: var(--text); }
+
+  /* ── DIFFERENTIATORS ─────────────────────────────────────── */
+  .diff { background: var(--navy); }
+  .diff-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center;
+    margin-top: 4rem;
+  }
+  .diff-left .section-title { color: var(--white); }
+  .diff-left p {
+    color: rgba(255,255,255,.55);
+    line-height: 1.8; font-size: .95rem;
+    margin-top: 1.25rem;
+  }
+  .diff-points {
+    display: flex; flex-direction: column; gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+  .diff-point {
+    display: flex; gap: 1.25rem; align-items: flex-start;
+  }
+  .diff-dot {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(255,121,54,.15);
+    border: 1px solid rgba(255,121,54,.3);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: .1rem;
+  }
+  .diff-dot svg { width: 16px; height: 16px; stroke: var(--teal); fill: none; stroke-width: 1.8; }
+  .diff-point h4 {
+    font-family: var(--ff-head);
+    font-size: 1.35rem; font-weight: 400;
+    color: var(--white); margin-bottom: .35rem;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+  }
+  .diff-point p { font-size: .87rem; color: rgba(255,255,255,.45); line-height: 1.65; margin-top: 0; }
+  /* solution card */
+  .solution-card {
+    background: linear-gradient(135deg, rgba(255,121,54,.12) 0%, rgba(38,23,18,.45) 100%);
+    border: 1px solid rgba(255,121,54,.2);
+    border-radius: 20px;
+    padding: 2.5rem;
+  }
+  .solution-card h3 {
+    font-family: var(--ff-head);
+    font-size: 2rem; font-weight: 400;
+    color: var(--white); margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+  .solution-badge {
+    display: inline-block;
+    background: rgba(255,121,54,.2);
+    color: var(--teal);
+    font-size: .7rem; font-weight: 700;
+    letter-spacing: .18em; text-transform: uppercase;
+    padding: .3rem .85rem; border-radius: 999px;
+    margin-bottom: 1.25rem;
+  }
+  .solution-props {
+    display: flex; flex-direction: column; gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .sol-prop {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+  }
+  .sol-prop:last-child { border: none; padding-bottom: 0; }
+  .sol-label {
+    font-size: .72rem; font-weight: 700;
+    letter-spacing: .18em; text-transform: uppercase;
+    color: var(--teal);
+    min-width: 90px;
+  }
+  .sol-value {
+    font-size: .88rem; color: rgba(255,255,255,.6); line-height: 1.6;
+  }
+
+  /* ── FAQ ─────────────────────────────────────────────────── */
+  .faq { background: var(--cream); }
+  .faq-cols {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem; margin-top: 4rem;
+  }
+  .faq-item {
+    background: var(--white);
+    border: 1px solid rgba(255,121,54,.12);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .faq-q {
+    width: 100%; text-align: left;
+    padding: 1.25rem 1.5rem;
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    background: transparent; border: none; cursor: pointer;
+    font-family: var(--ff-body);
+    font-size: .9rem; font-weight: 500;
+    color: var(--navy);
+    transition: background .2s;
+  }
+  .faq-q:hover { background: #fff5ef; }
+  .faq-q.open { background: #fff5ef; }
+  .faq-icon {
+    width: 20px; height: 20px; flex-shrink: 0;
+    border-radius: 50%;
+    background: rgba(255,121,54,.12);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform .3s;
+  }
+  .faq-q.open .faq-icon { transform: rotate(45deg); background: rgba(255,121,54,.25); }
+  .faq-icon svg { width: 10px; height: 10px; stroke: var(--teal); fill: none; stroke-width: 2.5; }
+  .faq-a {
+    max-height: 0; overflow: hidden;
+    transition: max-height .35s var(--ease), padding .35s;
+    padding: 0 1.5rem;
+  }
+  .faq-a.open { max-height: 300px; padding: 0 1.5rem 1.25rem; }
+  .faq-a p { font-size: .88rem; color: var(--muted); line-height: 1.75; }
+
+  /* ── PROCESS ─────────────────────────────────────────────── */
+  .process { background: var(--foam); }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 0;
+    margin-top: 4rem;
+    position: relative;
+  }
+  .process-steps::after {
+    content: '';
+    position: absolute; top: 40px; left: 10%; right: 10%; height: 1px;
+    background: linear-gradient(to right, transparent, var(--teal), transparent);
+    z-index: 0;
+  }
+  .step {
+    text-align: center; padding: 0 1.5rem;
+    position: relative; z-index: 1;
+  }
+  .step-circle {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: var(--white);
+    border: 2px solid rgba(255,121,54,.3);
+    margin: 0 auto 1.5rem;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--ff-head);
+    font-size: 1.9rem; font-weight: 400;
+    color: var(--teal);
+    transition: border-color .3s, background .3s;
+  }
+  .step:hover .step-circle {
+    background: var(--teal); border-color: var(--teal); color: var(--white);
+  }
+  .step h4 {
+    font-family: var(--ff-head);
+    font-size: 1.35rem; font-weight: 400;
+    color: var(--navy); margin-bottom: .5rem;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+  }
+  .step p { font-size: .85rem; color: var(--muted); line-height: 1.65; }
+
+  /* ── CTA BAND ────────────────────────────────────────────── */
+  .cta-band {
+    background: linear-gradient(135deg, var(--deep) 0%, #25140f 55%, var(--water) 100%);
+    padding: 6rem 4rem;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-band::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 50% 100%, rgba(255,121,54,.22) 0%, transparent 65%);
+  }
+  .cta-band .section-inner { position: relative; z-index: 1; }
+  .cta-band h2 {
+    font-family: var(--ff-script);
+    font-size: clamp(3.1rem, 6vw, 5.1rem);
+    font-weight: 700; color: var(--teal);
+    margin-bottom: 1rem;
+    line-height: .92;
+  }
+  .cta-band h2 em { font-style: italic; color: rgba(255,255,255,.96); }
+  .cta-band p { color: rgba(255,255,255,.55); font-size: 1rem; max-width: 480px; margin: 0 auto 2.5rem; line-height: 1.7; }
+  .cta-form {
+    display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap;
+    max-width: 520px; margin: 0 auto;
+  }
+  .cta-form input {
+    flex: 1; min-width: 200px;
+    padding: .9rem 1.25rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255,121,54,.2);
+    background: rgba(255,255,255,.06);
+    color: var(--white);
+    font-family: var(--ff-body);
+    font-size: .9rem;
+    outline: none;
+    transition: border-color .25s;
+  }
+  .cta-form input::placeholder { color: rgba(255,255,255,.35); }
+  .cta-form input:focus { border-color: rgba(255,121,54,.7); }
+  .cta-form button {
+    padding: .9rem 2rem;
+    background: var(--teal);
+    color: var(--white);
+    border: none; border-radius: 999px;
+    font-family: var(--ff-body);
+    font-size: .82rem; font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background .25s;
+  }
+  .cta-form button:hover { background: #e96728; }
+  .cta-promise {
+    margin-top: 1.25rem;
+    font-size: .78rem; color: rgba(255,255,255,.35);
+    letter-spacing: .05em;
+  }
+
+  /* ── FOOTER ──────────────────────────────────────────────── */
+  footer {
+    background: var(--deep);
+    padding: 4rem 4rem 2.5rem;
+  }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 3rem; padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+  }
+  .footer-brand .nav-logo { display: inline-flex; margin-bottom: 1rem; }
+  .footer-brand .nav-logo img { width: auto; }
+  .footer-brand p { font-size: .85rem; color: rgba(255,255,255,.35); line-height: 1.7; }
+  .footer-col h5 {
+    font-size: .72rem; font-weight: 700;
+    letter-spacing: .18em; text-transform: uppercase;
+    color: rgba(255,255,255,.4);
+    margin-bottom: 1.25rem;
+  }
+  .footer-col a {
+    display: block; font-size: .85rem;
+    color: rgba(255,255,255,.5);
+    margin-bottom: .6rem;
+    transition: color .2s;
+  }
+  .footer-col a:hover { color: var(--white); }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 2rem;
+    font-size: .78rem; color: rgba(255,255,255,.2);
+  }
+
+  /* ── RESPONSIVE ──────────────────────────────────────────── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 2rem; }
+    .hero-inner {
+      padding: 0 2rem;
+      padding-top: 7rem;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+    .hero-media {
+      justify-self: stretch;
+      width: 100%;
+      max-width: 560px;
+    }
+    .hero-photo-frame { aspect-ratio: 16 / 10; }
+    .nav-logo img { height: 50px; }
+    .footer-brand .nav-logo img { width: auto; }
+    .services-flex { grid-template-columns: 1fr; }
+    .service-card.featured { grid-column: auto; grid-template-columns: 1fr; }
+    .service-card.featured .service-img { height: 200px; }
+    .diff-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .faq-cols { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+    .cta-band { padding: 5rem 2rem; }
+    .process-steps::after { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ──────────────────────────────────────────────────── -->
+<nav id="nav">
+  <a href="#" class="nav-logo" aria-label="Boat Wash home">
+    <img src="assets/images/boatwash-logo-source.png" alt="Boat Wash logo" />
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#process">How It Works</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact" class="nav-cta">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ─────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="ripple"></div>
+    <div class="ripple"></div>
+    <div class="ripple"></div>
+  </div>
+
+  <!-- Decorative boat SVG -->
+  <svg class="hero-boat-svg" viewBox="0 0 800 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M50 300 Q200 200 400 220 Q600 240 750 300 L750 340 L50 340 Z" fill="white"/>
+    <path d="M200 220 L250 80 L350 80 L400 220" fill="white"/>
+    <rect x="230" y="80" width="140" height="5" rx="2" fill="white"/>
+    <line x1="280" y1="80" x2="280" y2="40" stroke="white" stroke-width="4"/>
+    <path d="M280 40 L380 80 L280 80 Z" fill="white"/>
+  </svg>
+
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="hero-tag">Mobile Boat Cleaning Service</div>
+      <h1>Your boat,<br /><em>always ready.</em></h1>
+      <p class="hero-sub">Subscription-based interior and exterior cleaning powered by a proprietary mold-prevention formula. We come to you — dock, lift, marina, or trailer.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Get a Quote</a>
+        <a href="#services" class="btn-outline">See Services</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">25<span>%</span></div>
+          <div class="stat-label">Weekly plan savings</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">100<span>%</span></div>
+          <div class="stat-label">Mobile — we come to you</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">0<span>%</span></div>
+          <div class="stat-label">Effort required from you</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-media" aria-hidden="true">
+      <div class="hero-photo-frame">
+        <img class="hero-photo" src="assets/images/hero-marina-cleaning.png" alt="Professional boat cleaning service at a calm marina" />
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">Scroll</div>
+</section>
+
+<!-- ── HOW IT WORKS ──────────────────────────────────────────── -->
+<section class="how" id="process">
+  <div class="section-inner">
+    <div class="section-tag reveal">The Process</div>
+    <h2 class="section-title light reveal reveal-delay-1">Simple from day one.</h2>
+    <div class="divider reveal reveal-delay-2"></div>
+    <div class="how-grid">
+      <div class="how-card reveal">
+        <div class="how-num">01</div>
+        <h3>You Request Service</h3>
+        <p>Tell us your boat type, location, and preferred schedule. We'll confirm availability and pricing within one business day.</p>
+      </div>
+      <div class="how-card reveal reveal-delay-1">
+        <div class="how-num">02</div>
+        <h3>We Confirm by Text</h3>
+        <p>Before every visit you'll get a text to confirm, adjust service scope, or add any special requests. No app required.</p>
+      </div>
+      <div class="how-card reveal reveal-delay-2">
+        <div class="how-num">03</div>
+        <h3>We Show Up and Work</h3>
+        <p>You don't need to be present. As long as we have access, we handle everything and keep you updated along the way.</p>
+      </div>
+      <div class="how-card reveal reveal-delay-3">
+        <div class="how-num">04</div>
+        <h3>You Review and Pay</h3>
+        <p>After service you get before/after photos, a work summary, and any recommendations. Your card is only charged after you're satisfied.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ──────────────────────────────────────────────── -->
+<section class="services" id="services">
+  <div class="section-inner">
+    <div class="section-tag reveal">What We Offer</div>
+    <h2 class="section-title reveal reveal-delay-1">Clean, protected,<br/>and ready to go.</h2>
+    <div class="divider reveal reveal-delay-2"></div>
+
+    <div class="services-flex">
+
+      <!-- Featured: Interior + Exterior -->
+      <div class="service-card featured reveal">
+        <div class="service-img">
+          <img src="assets/images/service-interior-exterior.png" alt="Freshly detailed boat interior and exterior at a marina" />
+        </div>
+        <div class="service-body">
+          <div class="service-badge">Most Popular</div>
+          <h3>Interior + Exterior</h3>
+          <p>A complete clean — inside and out. Mold and mildew prevention inside, protective wash and treatment outside. Most clients start here.</p>
+          <ul class="service-list">
+            <li>Vinyl and upholstery cleaning</li>
+            <li>Storage area mold/mildew treatment</li>
+            <li>Protective interior sealant</li>
+            <li>Full exterior wash and water spot removal</li>
+            <li>Post-wash protective treatment</li>
+            <li>Before and after photo documentation</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Interior Only -->
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-img">
+          <img src="assets/images/service-interior-only.png" alt="Spotless boat seating and storage after interior detailing" />
+        </div>
+        <div class="service-body">
+          <div class="service-badge">Interior</div>
+          <h3>Interior Only</h3>
+          <p>Focused on the spaces most prone to mold and mildew. Ideal for boats that stay dry on the outside but need interior protection all season long.</p>
+          <ul class="service-list">
+            <li>Vinyl and upholstery cleaning</li>
+            <li>Storage area treatment</li>
+            <li>Mold and mildew elimination</li>
+            <li>Protective sealant application</li>
+            <li>Surfaces dried before we leave</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Restoration Add-Ons -->
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-img">
+          <img src="assets/images/service-restoration-protection.png" alt="Polished boat hull and brightened pontoon surface after restoration" />
+        </div>
+        <div class="service-body">
+          <div class="service-badge">Add-On Services</div>
+          <h3>Restoration &amp; Protection</h3>
+          <p>For boats that need more than a cleaning. Quoted separately and always approved before any work begins.</p>
+          <ul class="service-list">
+            <li>Oxidation removal and polishing</li>
+            <li>Ceramic coating</li>
+            <li>Aluminum brightening and sealing (pontoons)</li>
+            <li>Waxing</li>
+            <li>Carpet extraction</li>
+            <li>Gel coat correction</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── DIFFERENTIATORS ───────────────────────────────────────── -->
+<section class="diff">
+  <div class="section-inner">
+    <div class="diff-grid">
+      <div class="diff-left reveal">
+        <div class="section-tag">Why Boat Wash</div>
+        <h2 class="section-title light">Not just clean.<br/>Protected for life.</h2>
+        <p>Most cleaners treat the surface. Ours goes deeper. Our proprietary solution penetrates porous marine materials, leaves a long-lasting protective barrier, and improves the boat with every repeated application.</p>
+        <div class="diff-points">
+          <div class="diff-point">
+            <div class="diff-dot">
+              <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <div>
+              <h4>Fully Mobile</h4>
+              <p>We come to your dock, marina, lift, or trailer. No hauling, no drop-off, no downtime.</p>
+            </div>
+          </div>
+          <div class="diff-point">
+            <div class="diff-dot">
+              <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+            </div>
+            <div>
+              <h4>Nothing Extra Without Your Approval</h4>
+              <p>We always communicate before doing any work beyond the agreed scope. No surprises on your invoice.</p>
+            </div>
+          </div>
+          <div class="diff-point">
+            <div class="diff-dot">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <h4>Safe for Family, Boat, and Water</h4>
+              <p>Non-toxic, biodegradable, phosphate-free formula. Safe for upholstery stitching, all marine surfaces, and the lake itself.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="diff-right reveal reveal-delay-2">
+        <div class="solution-card">
+          <div class="solution-badge">Proprietary Formula</div>
+          <h3>The Boat Wash Solution</h3>
+          <div class="solution-props">
+            <div class="sol-prop">
+              <div class="sol-label">Formula</div>
+              <div class="sol-value">Non-toxic, biodegradable, phosphate-free. Safe for frequent use on all marine surfaces.</div>
+            </div>
+            <div class="sol-prop">
+              <div class="sol-label">Action</div>
+              <div class="sol-value">Deep-penetrating. Eliminates existing mold and mildew and leaves a lasting barrier to prevent return.</div>
+            </div>
+            <div class="sol-prop">
+              <div class="sol-label">Result</div>
+              <div class="sol-value">Repeated applications actively improve the boat's condition over time — not just clean it.</div>
+            </div>
+            <div class="sol-prop">
+              <div class="sol-label">Coverage</div>
+              <div class="sol-value">Vinyl, upholstery, fabrics, storage areas, bilge, enclosed spaces — everywhere mold develops.</div>
+            </div>
+            <div class="sol-prop">
+              <div class="sol-label">Protection</div>
+              <div class="sol-value">Long-acting barrier keeps working between service visits for continuous prevention.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRICING ───────────────────────────────────────────────── -->
+<section class="pricing" id="pricing">
+  <div class="section-inner">
+    <div class="section-tag reveal">Transparent Pricing</div>
+    <h2 class="section-title reveal reveal-delay-1">Plans that fit<br/>your season.</h2>
+    <div class="divider reveal reveal-delay-2"></div>
+
+    <div class="pricing-grid">
+
+      <div class="price-card reveal">
+        <div class="price-plan">Monthly</div>
+        <div class="price-amount">
+          <sup>$</sup>4.75<small>/ft · interior</small>
+        </div>
+        <div class="price-discount">5% savings</div>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li><span class="check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>Interior cleaning</li>
+          <li><span class="check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>Mold and mildew treatment</li>
+          <li><span class="check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>Protective sealant</li>
+          <li><span class="check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>Before/after photos</li>
+          <li><span class="check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>Text-based scheduling</li>
+        </ul>
+        <a href="#contact" class="price-btn">Get Started</a>
+      </div>
+
+      <div class="price-card popular reveal reveal-delay-1">
+        <div class="popular-badge">Best Value</div>
+        <div class="price-plan">Bi-Weekly</div>
+        <div class="price-amount">
+          <sup>$</sup>7.00<small>/ft · int+ext</small>
+        </div>
+        <div class="price-discount">20% savings</div>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li><span class="check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>Full interior + exterior</li>
+          <li><span class="check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>Mold and mildew treatment</li>
+          <li><span class="check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>Water spot removal</li>
+          <li><span class="check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>Protective exterior treatment</li>
+          <li><span class="check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>Priority scheduling</li>
+          <li><span class="check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>Before/after documentation</li>
+        </ul>
+        <a href="#contact" class="price-btn">Get Started</a>
+      </div>
+
+      <div class="price-card reveal reveal-delay-2">
+        <div class="price-plan">Weekly</div>
+        <div class="price-amount">
+          <sup>$</sup>3.50<small>/ft · exterior</small>
+        </div>
+        <div class="price-discount">25% savings</div>
+        <div class="price-divider"></div>
+        <ul class="price-features">
+          <li><span class="check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>Exterior wash every visit</li>
+          <li><span class="check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>Waterline cleaning</li>
+          <li><span class="check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>Protective treatment</li>
+          <li><span class="check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>Maximum discount applied</li>
+          <li><span class="check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></span>Priority scheduling</li>
+        </ul>
+        <a href="#contact" class="price-btn">Get Started</a>
+      </div>
+
+    </div>
+
+    <div class="pricing-note reveal">
+      <div class="note-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+      </div>
+      <p><strong>How pricing works:</strong> Rates are per linear foot of boat length for boats between 17 and 25 ft. A 20 ft boat on a bi-weekly interior + exterior plan, for example, runs $140 per visit. Boats outside this range are quoted after a quick site visit. Condition-based adjustments are always communicated and approved before any work begins. Your card is only charged after service is complete and you confirm satisfaction.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROCESS STEPS ─────────────────────────────────────────── -->
+<section class="process">
+  <div class="section-inner">
+    <div class="section-tag reveal">After Every Visit</div>
+    <h2 class="section-title reveal reveal-delay-1">You're always in control.</h2>
+    <div class="divider reveal reveal-delay-2"></div>
+    <div class="process-steps">
+      <div class="step reveal">
+        <div class="step-circle">1</div>
+        <h4>Confirmation Text</h4>
+        <p>We reach out before arrival so you can confirm, adjust, or add anything.</p>
+      </div>
+      <div class="step reveal reveal-delay-1">
+        <div class="step-circle">2</div>
+        <h4>We Do the Work</h4>
+        <p>No need to be present. We handle everything and document the whole job.</p>
+      </div>
+      <div class="step reveal reveal-delay-2">
+        <div class="step-circle">3</div>
+        <h4>Photo Report</h4>
+        <p>Before and after photos plus a summary of everything completed.</p>
+      </div>
+      <div class="step reveal reveal-delay-3">
+        <div class="step-circle">4</div>
+        <h4>You Approve</h4>
+        <p>Rate the service, leave a tip if you'd like, and confirm payment when satisfied.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ───────────────────────────────────────────────────── -->
+<section class="faq" id="faq">
+  <div class="section-inner">
+    <div class="section-tag reveal">FAQ</div>
+    <h2 class="section-title reveal reveal-delay-1">Common questions.</h2>
+    <div class="divider reveal reveal-delay-2"></div>
+    <div class="faq-cols">
+
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Do you come to me, or do I drop the boat off?
+          <span class="faq-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="2" x2="6" y2="10"/><line x1="2" y1="6" x2="10" y2="6"/></svg></span>
+        </button>
+        <div class="faq-a"><p>We are fully mobile. We come to your dock, marina, storage facility, lift, or trailer. Service at a storage facility may be dependent on facility access, which we confirm when scheduling.</p></div>
+      </div>
+
+      <div class="faq-item reveal reveal-delay-1">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Do I need to be present during the service?
+          <span class="faq-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="2" x2="6" y2="10"/><line x1="2" y1="6" x2="10" y2="6"/></svg></span>
+        </button>
+        <div class="faq-a"><p>No. As long as we have access to the boat, we can handle everything and keep you updated via text. Most clients are not present during service.</p></div>
+      </div>
+
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Are your products safe for my family and the water?
+          <span class="faq-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="2" x2="6" y2="10"/><line x1="2" y1="6" x2="10" y2="6"/></svg></span>
+        </button>
+        <div class="faq-a"><p>Yes. We use a non-toxic, biodegradable, phosphate-free solution that is safe for your boat, upholstery stitching, all marine surfaces, your family, and the lake environment.</p></div>
+      </div>
+
+      <div class="faq-item reveal reveal-delay-1">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Will the interior be left wet after cleaning?
+          <span class="faq-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="2" x2="6" y2="10"/><line x1="2" y1="6" x2="10" y2="6"/></svg></span>
+        </button>
+        <div class="faq-a"><p>No. We use minimal water and dry all surfaces thoroughly before we leave. Preventing moisture buildup is the whole point of the service, so we take this seriously.</p></div>
+      </div>
+
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Can you clean my boat while it's in the water?
+          <span class="faq-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="2" x2="6" y2="10"/><line x1="2" y1="6" x2="10" y2="6"/></svg></span>
+        </button>
+        <div class="faq-a"><p>Yes. We can clean exterior surfaces down to the waterline and do our best to address algae below the waterline as well. Full correction services and deep cleaning require the boat to be on a lift or trailer.</p></div>
+      </div>
+
+      <div class="faq-item reveal reveal-delay-1">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Do you need water or power on-site?
+          <span class="faq-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="2" x2="6" y2="10"/><line x1="2" y1="6" x2="10" y2="6"/></svg></span>
+        </button>
+        <div class="faq-a"><p>No. We are fully self-contained and come equipped with everything we need. If water or power is available on-site it can help, but it is never required.</p></div>
+      </div>
+
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What happens if the weather is bad?
+          <span class="faq-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="2" x2="6" y2="10"/><line x1="2" y1="6" x2="10" y2="6"/></svg></span>
+        </button>
+        <div class="faq-a"><p>If weather prevents safe or effective service, we will reschedule at no additional cost. We will always communicate with you as early as possible.</p></div>
+      </div>
+
+      <div class="faq-item reveal reveal-delay-1">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What if my boat has heavy mold or hasn't been cleaned in a long time?
+          <span class="faq-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="2" x2="6" y2="10"/><line x1="2" y1="6" x2="10" y2="6"/></svg></span>
+        </button>
+        <div class="faq-a"><p>Heavier conditions may require additional work. We will always evaluate and get your approval before proceeding with anything beyond the standard scope. In some cases we will complete a standard clean first and recommend a deeper service for the next visit.</p></div>
+      </div>
+
+      <div class="faq-item reveal">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          When does payment happen?
+          <span class="faq-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="2" x2="6" y2="10"/><line x1="2" y1="6" x2="10" y2="6"/></svg></span>
+        </button>
+        <div class="faq-a"><p>Your card is pre-authorized before service and only charged after the work is completed and you have confirmed satisfaction. You will receive before and after photos and a service summary before anything is processed.</p></div>
+      </div>
+
+      <div class="faq-item reveal reveal-delay-1">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What if I'm not satisfied?
+          <span class="faq-icon"><svg viewBox="0 0 12 12"><line x1="6" y1="2" x2="6" y2="10"/><line x1="2" y1="6" x2="10" y2="6"/></svg></span>
+        </button>
+        <div class="faq-a"><p>Let us know and we will make it right. Your satisfaction is confirmed before payment is processed, and we stand behind every visit.</p></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ───────────────────────────────────────────────────── -->
+<div class="cta-band" id="contact">
+  <div class="section-inner">
+    <h2>Ready for a boat that's<br/><em>always ready?</em></h2>
+    <p>Tell us a little about your boat and we'll get back to you with a quote, usually same day.</p>
+    <form class="cta-form" onsubmit="handleSubmit(event)">
+      <input type="text" id="cta-name" placeholder="Your name" />
+      <input type="tel" id="cta-phone" placeholder="Phone number (text preferred)" />
+      <button type="submit">Get My Quote</button>
+    </form>
+    <p class="cta-promise">No commitment. No spam. Just a quick reply.</p>
+    <div id="cta-success" style="display:none; margin-top:1.5rem; color:var(--teal); font-size:.95rem;">
+      Got it — we'll be in touch shortly.
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER ────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo" aria-label="Boat Wash home">
+          <img src="assets/images/boatwash-logo-source.png" alt="Boat Wash logo" />
+        </a>
+        <p>We handle the upkeep so your boat is always ready when you are. Mobile, subscription-based boat cleaning powered by a proprietary mold-prevention formula.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <a href="#services">Interior Cleaning</a>
+        <a href="#services">Exterior Cleaning</a>
+        <a href="#services">Interior + Exterior</a>
+        <a href="#services">Restoration Services</a>
+        <a href="#services">Seasonal Prep</a>
+      </div>
+      <div class="footer-col">
+        <h5>Plans</h5>
+        <a href="#pricing">Weekly</a>
+        <a href="#pricing">Bi-Weekly</a>
+        <a href="#pricing">Monthly</a>
+        <a href="#pricing">Quarterly</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="#process">How It Works</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Get a Quote</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Boat Wash LLC. All rights reserved.</span>
+      <span>Mobile boat cleaning service.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // FAQ accordion
+  function toggleFaq(btn) {
+    const answer = btn.nextElementSibling;
+    const isOpen = btn.classList.contains('open');
+
+    // Close all
+    document.querySelectorAll('.faq-q.open').forEach(q => {
+      q.classList.remove('open');
+      q.nextElementSibling.classList.remove('open');
+    });
+
+    if (!isOpen) {
+      btn.classList.add('open');
+      answer.classList.add('open');
+    }
+  }
+
+  // CTA form
+  function handleSubmit(e) {
+    e.preventDefault();
+    const name = document.getElementById('cta-name').value.trim();
+    const phone = document.getElementById('cta-phone').value.trim();
+    if (!name || !phone) return;
+    document.querySelector('.cta-form').style.display = 'none';
+    document.getElementById('cta-success').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
