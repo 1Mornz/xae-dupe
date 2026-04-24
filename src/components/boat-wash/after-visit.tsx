@@ -3,8 +3,8 @@ import { Reveal } from "./reveal";
 const steps = [
   { n: "1", title: "Confirmation Text", body: "We reach out before arrival so you can confirm, adjust, or add anything." },
   { n: "2", title: "We Do the Work", body: "No need to be present. We handle everything and document the whole job." },
-  { n: "3", title: "Photo Report", body: "Before and after photos plus a summary of everything completed." },
-  { n: "4", title: "You Approve", body: "Rate the service, leave a tip if you'd like, and confirm payment when satisfied." },
+  { n: "3", title: "Photo Report", body: "Before and after photos embedded with a short summary of everything completed." },
+  { n: "4", title: "Easy Checkout", body: "Tap a quick rating, then pay through the secure Stripe invoice link when everything looks right." },
 ];
 
 export function AfterVisit() {

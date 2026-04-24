@@ -5,6 +5,8 @@ import { useMemo, useState, type ChangeEvent, type ReactNode } from "react";
 import {
   estimatePrompt,
   priceAfterScheduleDiscount,
+  type BoatCondition,
+  type BoatType,
   type ScheduleFrequency,
   type ServiceType,
 } from "@/lib/boat-wash-pricing";
@@ -13,6 +15,8 @@ const serviceLabels: Record<ServiceType, string> = {
   exterior: "Exterior wash",
   interior: "Interior detail",
   combo: "Full vessel (interior + exterior)",
+  spring_cleaning: "Spring cleaning",
+  storage_prep: "Storage prep",
 };
 
 const boatTypeOptions = [
@@ -26,14 +30,15 @@ const boatTypeOptions = [
 
 const conditionOptions = [
   { value: "", label: "Select an option" },
-  { value: "light", label: "Light" },
-  { value: "moderate", label: "Moderate" },
-  { value: "heavy", label: "Heavy" },
+  { value: "good", label: "Good - just light dirt" },
+  { value: "moderate", label: "Moderate - some mildew or dirt" },
+  { value: "heavy", label: "Heavy - mold, mildew, and/or oxidation" },
 ] as const;
 
 const flooringOptions = [
   { value: "", label: "Select an option" },
   { value: "carpet", label: "Carpet" },
+  { value: "snap_in_carpet", label: "Carpet - snap in" },
   { value: "vinyl", label: "Vinyl" },
   { value: "teak", label: "Teak" },
   { value: "other", label: "Other" },
@@ -44,6 +49,8 @@ const locationOptions = [
   { value: "in_water", label: "In water" },
   { value: "lift", label: "Lift" },
   { value: "trailer", label: "Trailer" },
+  { value: "marina", label: "Marina" },
+  { value: "storage_yard", label: "Storage yard" },
 ] as const;
 
 const coverageOptions = [
@@ -59,11 +66,22 @@ const scheduleOptions: {
   hint: string;
   popular?: boolean;
 }[] = [
-  { id: "monthly", title: "Monthly", hint: "$10 off per visit" },
-  { id: "bi_weekly", title: "Bi-weekly", hint: "$20 off per visit", popular: true },
-  { id: "weekly", title: "Weekly", hint: "$30 off per visit" },
+  { id: "monthly", title: "Monthly", hint: "Steady upkeep" },
+  { id: "bi_weekly", title: "Bi-weekly", hint: "Balanced care", popular: true },
+  { id: "weekly", title: "Weekly", hint: "High-use boats" },
   { id: "one_time", title: "One-time", hint: "Single visit" },
 ];
+
+const preferredDayOptions = [
+  { value: "", label: "No preference" },
+  { value: "monday", label: "Monday" },
+  { value: "tuesday", label: "Tuesday" },
+  { value: "wednesday", label: "Wednesday" },
+  { value: "thursday", label: "Thursday" },
+  { value: "friday", label: "Friday" },
+  { value: "saturday", label: "Saturday" },
+  { value: "sunday", label: "Sunday" },
+] as const;
 
 const labelClass =
   "mb-2 block text-[0.68rem] font-bold uppercase tracking-[0.18em] text-navy/55";
@@ -131,19 +149,20 @@ function PremiumSelect({
 export function PricingQuoteCalculator() {
   const [serviceType, setServiceType] = useState<ServiceType | "">("");
   const [boatLength, setBoatLength] = useState("");
-  const [boatType, setBoatType] = useState("");
+  const [boatType, setBoatType] = useState<BoatType>("");
   const [boatDescription, setBoatDescription] = useState("");
   const [stateRegistration, setStateRegistration] = useState("");
-  const [generalCondition, setGeneralCondition] = useState("");
+  const [generalCondition, setGeneralCondition] = useState<BoatCondition>("");
   const [flooringType, setFlooringType] = useState("");
   const [locationType, setLocationType] = useState("");
   const [coverageType, setCoverageType] = useState("");
+  const [preferredDay, setPreferredDay] = useState("");
   const [accessInstructions, setAccessInstructions] = useState("");
   const [schedule, setSchedule] = useState<ScheduleFrequency>("bi_weekly");
 
   const result = useMemo(
-    () => estimatePrompt(serviceType, boatLength),
-    [serviceType, boatLength]
+    () => estimatePrompt(serviceType, boatLength, boatType, generalCondition),
+    [serviceType, boatLength, boatType, generalCondition]
   );
 
   const displayPrice =
@@ -164,7 +183,8 @@ export function PricingQuoteCalculator() {
           </h3>
         </div>
         <p className="max-w-[26rem] text-[0.88rem] leading-[1.65] text-boat-muted">
-          A tailored figure based on your vessel and selections—refined in real time as you complete the brief.
+          A tailored maintenance figure based on your vessel and selections. Reset cleans, seasonal work, and
+          access issues are reviewed before we quote.
         </p>
       </div>
 
@@ -223,7 +243,7 @@ export function PricingQuoteCalculator() {
                   <PremiumSelect
                     id="quote-boat-type"
                     value={boatType}
-                    onChange={(e) => setBoatType(e.target.value)}
+                    onChange={(e) => setBoatType(e.target.value as BoatType)}
                   >
                     {boatTypeOptions.map((o) => (
                       <option key={o.value || "empty"} value={o.value}>
@@ -267,7 +287,7 @@ export function PricingQuoteCalculator() {
                   <PremiumSelect
                     id="quote-condition"
                     value={generalCondition}
-                    onChange={(e) => setGeneralCondition(e.target.value)}
+                    onChange={(e) => setGeneralCondition(e.target.value as BoatCondition)}
                   >
                     {conditionOptions.map((o) => (
                       <option key={o.value || "empty"} value={o.value}>
@@ -311,6 +331,24 @@ export function PricingQuoteCalculator() {
                   </PremiumSelect>
                 </div>
                 <div>
+                  <label htmlFor="quote-day" className={labelClass}>
+                    Preferred day
+                  </label>
+                  <PremiumSelect
+                    id="quote-day"
+                    value={preferredDay}
+                    onChange={(e) => setPreferredDay(e.target.value)}
+                  >
+                    {preferredDayOptions.map((o) => (
+                      <option key={o.value || "empty"} value={o.value}>
+                        {o.label}
+                      </option>
+                    ))}
+                  </PremiumSelect>
+                </div>
+              </div>
+              <div className="grid gap-6 sm:grid-cols-2">
+                <div>
                   <label htmlFor="quote-coverage" className={labelClass}>
                     Mooring cover
                   </label>
@@ -326,19 +364,19 @@ export function PricingQuoteCalculator() {
                     ))}
                   </PremiumSelect>
                 </div>
-              </div>
-              <div>
-                <label htmlFor="quote-access" className={labelClass}>
-                  Access notes
-                </label>
-                <textarea
-                  id="quote-access"
-                  rows={2}
-                  value={accessInstructions}
-                  onChange={(e) => setAccessInstructions(e.target.value)}
-                  className={`${fieldSurface} resize-y min-h-[80px] py-3 leading-relaxed`}
-                  placeholder="Gate codes, slip, marina policies…"
-                />
+                <div>
+                  <label htmlFor="quote-access" className={labelClass}>
+                    Access notes
+                  </label>
+                  <textarea
+                    id="quote-access"
+                    rows={2}
+                    value={accessInstructions}
+                    onChange={(e) => setAccessInstructions(e.target.value)}
+                    className={`${fieldSurface} resize-y min-h-[80px] py-3 leading-relaxed`}
+                    placeholder="Gate codes, slip, storage yard or marina access rules..."
+                  />
+                </div>
               </div>
             </div>
           </details>
@@ -359,6 +397,13 @@ export function PricingQuoteCalculator() {
                 </p>
                 <p className="mt-4 text-[0.95rem] leading-[1.65] text-white/65">{result.message}</p>
               </>
+            ) : result.status === "review" ? (
+              <>
+                <p className="mt-4 font-boat-head text-[clamp(2.2rem,5vw,3rem)] font-normal uppercase leading-none tracking-[0.03em] text-white">
+                  {result.title}
+                </p>
+                <p className="mt-4 text-[0.9rem] leading-[1.65] text-white/65">{result.message}</p>
+              </>
             ) : (
               <>
                 <p className="mt-4 flex items-baseline gap-1.5 font-boat-head text-[clamp(2.75rem,6vw,3.5rem)] font-normal tracking-[0.02em]">
@@ -366,8 +411,8 @@ export function PricingQuoteCalculator() {
                   {displayPrice}
                 </p>
                 <p className="mt-4 text-[0.8rem] leading-relaxed text-white/50">
-                  Per visit, based on your service, vessel length, and cadence. Final investment confirmed before we
-                  begin.
+                  Maintenance estimate per visit. If the first visit needs a deeper reset, we will quote that
+                  separately and then move you to the lower upkeep rate.
                 </p>
                 {result.estimate.minimum_applied ? (
                   <p className="mt-3 border-l-2 border-teal/70 pl-3 text-[0.78rem] leading-snug text-teal/95">
@@ -421,8 +466,8 @@ export function PricingQuoteCalculator() {
               Complete my booking
             </Link>
             <p className="mt-6 border-t border-white/[0.08] pt-5 text-[0.76rem] leading-relaxed text-white/38">
-              Estimates are non-binding until reviewed with your crew. Adjustments for exceptional condition or access
-              are always discussed and approved in advance.
+              Estimates are non-binding until reviewed with your crew. Storage yards, marina rules, special access,
+              and unusual condition are always confirmed before work begins.
             </p>
           </div>
         </aside>

@@ -37,12 +37,11 @@ export function Differentiators() {
             <h2 className="mt-4 font-boat-head text-[clamp(2.7rem,5vw,4.5rem)] font-normal uppercase leading-[0.95] tracking-[0.03em] text-white">
               Not just clean.
               <br />
-              Protected for life.
+              Easier to maintain.
             </h2>
             <p className="mt-5 text-[0.95rem] leading-[1.8] text-white/55">
-              Most cleaners treat the surface. Ours goes deeper. Our proprietary solution penetrates porous
-              marine materials, leaves a long-lasting protective barrier, and improves the boat with every
-              repeated application.
+              Most cleaners treat the surface. Our marine-safe process works into textured and porous materials,
+              lifts buildup from the places it hides, and helps the boat stay cleaner between regular visits.
             </p>
             <div className="mt-10 flex flex-col gap-5">
               <div className="flex gap-5">
@@ -92,7 +91,7 @@ export function Differentiators() {
           <Reveal className="delay-200">
             <div className="rounded-[20px] border border-teal/20 bg-gradient-to-br from-teal/15 to-water/45 p-10">
               <div className="mb-5 inline-block rounded-full bg-teal/20 px-3.5 py-1 text-[0.7rem] font-bold uppercase tracking-[0.18em] text-teal">
-                Proprietary Formula
+                Boat Wash Formula
               </div>
               <h3 className="mb-6 font-boat-head text-[2rem] font-normal uppercase tracking-[0.04em] text-white">
                 The Boat Wash Solution
@@ -100,10 +99,10 @@ export function Differentiators() {
               <div className="flex flex-col gap-4">
                 {[
                   { label: "Formula", value: "Non-toxic, biodegradable, phosphate-free. Safe for frequent use on all marine surfaces." },
-                  { label: "Action", value: "Deep-penetrating. Eliminates existing mold and mildew and leaves a lasting barrier to prevent return." },
-                  { label: "Result", value: "Repeated applications actively improve the boat's condition over time — not just clean it." },
+                  { label: "Action", value: "Works into seams, storage areas, upholstery, and textured marine surfaces where buildup tends to collect." },
+                  { label: "Result", value: "Regular visits help keep the boat cleaner, drier, and easier to maintain over time." },
                   { label: "Coverage", value: "Vinyl, upholstery, fabrics, storage areas, bilge, enclosed spaces — everywhere mold develops." },
-                  { label: "Protection", value: "Long-acting barrier keeps working between service visits for continuous prevention." },
+                  { label: "Maintenance", value: "A light conditioning step helps slow the return of grime between service visits." },
                 ].map((row, i) => (
                   <div
                     key={row.label}

@@ -25,9 +25,9 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Boat Wash LLC — Keep Your Boat Looking New for a Lifetime",
+  title: "Boat Wash LLC — Mobile Boat Cleaning and Seasonal Upkeep",
   description:
-    "Subscription-based interior and exterior boat cleaning with proprietary mold-prevention. Mobile service to your dock, lift, marina, or trailer.",
+    "Subscription-based interior and exterior boat cleaning for seasonal upkeep, surface care, and mobile service to your dock, lift, marina, or trailer.",
 };
 
 export default function RootLayout({

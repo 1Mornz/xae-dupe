@@ -20,7 +20,7 @@ export function ProcessHow() {
             {
               n: "01",
               title: "You Request Service",
-              body: "Tell us your boat type, location, and preferred schedule. We'll confirm availability and pricing within one business day.",
+              body: "Tell us your boat type, condition, location, access details, and preferred day. We'll confirm availability and pricing within one business day.",
               delay: "",
             },
             {
@@ -38,7 +38,7 @@ export function ProcessHow() {
             {
               n: "04",
               title: "You Review and Pay",
-              body: "After service you get before/after photos, a work summary, and any recommendations. Your card is only charged after you're satisfied.",
+              body: "After service you get photos, a work summary, a simple rating prompt, and a secure Stripe invoice link when everything looks right.",
               delay: "delay-300",
             },
           ].map((card) => (

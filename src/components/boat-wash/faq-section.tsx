@@ -8,7 +8,7 @@ type FaqItem = { q: string; a: string };
 const faqs: FaqItem[] = [
   {
     q: "Do you come to me, or do I drop the boat off?",
-    a: "We are fully mobile. We come to your dock, marina, storage facility, lift, or trailer. Service at a storage facility may be dependent on facility access, which we confirm when scheduling.",
+    a: "We are fully mobile. We come to your dock, marina, storage facility, lift, or trailer. Storage yards and some marinas may require owner approval, gate access, or facility permission, which we confirm before scheduling.",
   },
   {
     q: "Do I need to be present during the service?",
@@ -36,15 +36,19 @@ const faqs: FaqItem[] = [
   },
   {
     q: "What if my boat has heavy mold or hasn't been cleaned in a long time?",
-    a: "Heavier conditions may require additional work. We will always evaluate and get your approval before proceeding with anything beyond the standard scope. In some cases we will complete a standard clean first and recommend a deeper service for the next visit.",
+    a: "Moderate or heavy condition usually needs a separate initial reset quote. Once the boat is cleaned up, ongoing maintenance pricing can be lower because each visit is more predictable.",
   },
   {
     q: "When does payment happen?",
-    a: "Your card is pre-authorized before service and only charged after the work is completed and you have confirmed satisfaction. You will receive before and after photos and a service summary before anything is processed.",
+    a: "The cleanest flow is a service summary email with embedded photos, a one-tap rating, and a secure Stripe invoice link. You review the work first, then pay the invoice through Stripe.",
   },
   {
     q: "What if I'm not satisfied?",
-    a: "Let us know and we will make it right. Your satisfaction is confirmed before payment is processed, and we stand behind every visit.",
+    a: "The post-service rating gives you an easy way to flag an issue before paying. If something is off, let us know and we will make it right.",
+  },
+  {
+    q: "Can Stripe handle invoicing for this?",
+    a: "Yes. Stripe can host the invoice payment page and handle receipts, payment status, saved customers, and payment methods. Boat Wash can keep the photo report and satisfaction check on our side, then link directly to the Stripe invoice for payment.",
   },
 ];
 

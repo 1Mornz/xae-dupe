@@ -3,7 +3,7 @@ import { Reveal } from "./reveal";
 
 const featuredItems = [
   "Vinyl and upholstery cleaning",
-  "Storage area mold/mildew treatment",
+  "Storage area mold/mildew care",
   "Protective interior sealant",
   "Full exterior wash and water spot removal",
   "Post-wash protective treatment",
@@ -13,7 +13,7 @@ const featuredItems = [
 const interiorItems = [
   "Vinyl and upholstery cleaning",
   "Storage area treatment",
-  "Mold and mildew elimination",
+  "Mold and mildew cleanup",
   "Protective sealant application",
   "Surfaces dried before we leave",
 ];
@@ -25,6 +25,7 @@ const restorationItems = [
   "Waxing",
   "Carpet extraction",
   "Gel coat correction",
+  "Spring cleaning and storage prep quotes",
 ];
 
 function ServiceList({ items }: { items: string[] }) {
@@ -94,8 +95,8 @@ export function Services() {
                   Interior + Exterior
                 </h3>
                 <p className="mb-5 text-[0.92rem] leading-[1.7] text-boat-muted">
-                  A complete clean — inside and out. Mold and mildew prevention inside, protective wash and
-                  treatment outside. Most clients start here.
+                  A complete clean inside and out. Interior care for common mildew-prone areas, plus exterior
+                  washing and surface treatment. Most clients start here.
                 </p>
                 <ServiceList items={featuredItems} />
               </div>
@@ -117,7 +118,7 @@ export function Services() {
                 </h3>
                 <p className="mb-5 text-[0.92rem] leading-[1.7] text-boat-muted">
                   Focused on the spaces most prone to mold and mildew. Ideal for boats that stay dry on the
-                  outside but need interior protection all season long.
+                  outside but need regular interior care through the season.
                 </p>
                 <ServiceList items={interiorItems} />
               </div>

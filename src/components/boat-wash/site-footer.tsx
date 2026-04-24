@@ -18,7 +18,7 @@ export function SiteFooter() {
             </Link>
             <p className="text-[0.85rem] leading-[1.7] text-white/35">
               We handle the upkeep so your boat is always ready when you are. Mobile, subscription-based boat
-              cleaning powered by a proprietary mold-prevention formula.
+              cleaning for interior care, exterior washing, seasonal prep, and ongoing maintenance.
             </p>
           </div>
           <div>

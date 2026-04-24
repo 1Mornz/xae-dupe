@@ -60,8 +60,8 @@ export function Hero() {
             <em className="text-white/92 italic">always ready.</em>
           </h1>
           <p className="mt-7 max-w-[500px] animate-[fade-up_0.8s_cubic-bezier(0.25,0.46,0.45,0.94)_0.3s_both] text-base leading-[1.85] text-white/68">
-            Subscription-based interior and exterior cleaning powered by a proprietary mold-prevention
-            formula. We come to you — dock, lift, marina, or trailer.
+            Subscription-based interior and exterior cleaning that helps keep mold, mildew, dirt, and water
+            spots from taking over. We come to you - dock, lift, marina, or trailer.
           </p>
           <div className="mt-11 flex flex-wrap gap-4 animate-[fade-up_0.8s_cubic-bezier(0.25,0.46,0.45,0.94)_0.45s_both]">
             <Link
