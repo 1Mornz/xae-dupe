@@ -102,7 +102,7 @@ export function Differentiators() {
                   { label: "Action", value: "Works into seams, storage areas, upholstery, and textured marine surfaces where buildup tends to collect." },
                   { label: "Result", value: "Regular visits help keep the boat cleaner, drier, and easier to maintain over time." },
                   { label: "Coverage", value: "Vinyl, upholstery, fabrics, storage areas, bilge, enclosed spaces — everywhere mold develops." },
-                  { label: "Maintenance", value: "A light conditioning step helps slow the return of grime between service visits." },
+                  { label: "Maintain", value: "A light conditioning step helps slow the return of grime between service visits." },
                 ].map((row, i) => (
                   <div
                     key={row.label}
