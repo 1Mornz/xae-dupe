@@ -9,7 +9,7 @@ const steps = [
 
 export function AfterVisit() {
   return (
-    <section className="bg-foam px-8 py-20 lg:px-16 lg:py-28">
+    <section className="bg-foam px-5 py-16 sm:px-8 sm:py-20 lg:px-16 lg:py-28">
       <div className="mx-auto max-w-[1200px]">
         <Reveal>
           <div className="text-[0.72rem] font-bold uppercase tracking-[0.24em] text-teal">After Every Visit</div>
@@ -23,7 +23,7 @@ export function AfterVisit() {
           <div className="my-6 h-[3px] w-12 bg-teal" />
         </Reveal>
 
-        <div className="relative mt-16 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="relative mt-10 grid grid-cols-1 gap-8 sm:mt-16 sm:grid-cols-2 sm:gap-10 lg:grid-cols-4">
           <div
             className="pointer-events-none absolute left-[10%] right-[10%] top-10 z-0 hidden h-px bg-gradient-to-r from-transparent via-teal to-transparent lg:block"
             aria-hidden
@@ -33,8 +33,8 @@ export function AfterVisit() {
               key={s.n}
               className={i === 1 ? "delay-100" : i === 2 ? "delay-200" : i === 3 ? "delay-300" : ""}
             >
-              <div className="group relative z-[1] px-6 text-center">
-                <div className="mx-auto mb-6 flex size-20 items-center justify-center rounded-full border-2 border-teal/30 bg-white font-boat-head text-[1.9rem] font-normal text-teal transition-[border-color,background,color] duration-300 group-hover:border-teal group-hover:bg-teal group-hover:text-white">
+              <div className="group relative z-[1] px-2 text-center sm:px-6">
+                <div className="mx-auto mb-5 flex size-16 items-center justify-center rounded-full border-2 border-teal/30 bg-white font-boat-head text-[1.6rem] font-normal text-teal transition-[border-color,background,color] duration-300 group-hover:border-teal group-hover:bg-teal group-hover:text-white sm:mb-6 sm:size-20 sm:text-[1.9rem]">
                   {s.n}
                 </div>
                 <h4 className="mb-2 font-boat-head text-[1.35rem] font-normal uppercase tracking-[0.03em] text-navy">

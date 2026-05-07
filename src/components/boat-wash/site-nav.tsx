@@ -17,7 +17,7 @@ export function SiteNav() {
 
   return (
     <nav
-      className={`fixed inset-x-0 top-0 z-[100] flex items-center justify-between border-b px-8 py-5 transition-[background,box-shadow,border-color] duration-[400ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] lg:px-16 ${
+      className={`fixed inset-x-0 top-0 z-[100] flex items-center justify-between gap-3 border-b px-4 py-3 transition-[background,box-shadow,border-color] duration-[400ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] sm:px-6 sm:py-4 lg:px-16 lg:py-5 ${
         scrolled
           ? "border-teal/24 bg-deep/90 shadow-[0_2px_30px_rgba(0,0,0,0.3)] backdrop-blur-md"
           : "border-transparent bg-transparent"
@@ -29,11 +29,11 @@ export function SiteNav() {
           alt="XAE Detailing logo"
           width={720}
           height={220}
-          className="h-[58px] w-auto md:h-[66px]"
+          className="h-[42px] w-auto sm:h-[54px] md:h-[66px]"
           priority
         />
       </Link>
-      <ul className="flex list-none items-center gap-4 md:gap-10">
+      <ul className="flex min-w-0 list-none items-center gap-2 sm:gap-3 md:gap-10">
         <li className="group relative hidden md:block">
           <button
             type="button"
@@ -99,7 +99,7 @@ export function SiteNav() {
         <li>
           <Link
             href="/account?mode=login"
-            className="flex size-10 items-center justify-center rounded-full border border-white/20 text-white/80 transition-[color,background,border-color] hover:border-teal/50 hover:bg-white/10 hover:text-white"
+            className="flex size-9 items-center justify-center rounded-full border border-white/20 text-white/80 transition-[color,background,border-color] hover:border-teal/50 hover:bg-white/10 hover:text-white sm:size-10"
             aria-label="Account — sign in"
           >
             <svg
@@ -121,7 +121,7 @@ export function SiteNav() {
         <li>
           <Link
             href="/#contact"
-            className="rounded-full bg-teal px-4 py-2 text-[0.8rem] font-medium uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#e96728] md:px-5 md:text-[0.85rem] md:tracking-[0.16em]"
+            className="rounded-full bg-teal px-3 py-2 text-[0.68rem] font-bold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#e96728] min-[380px]:px-4 min-[380px]:text-[0.74rem] sm:tracking-[0.12em] md:px-5 md:text-[0.85rem] md:tracking-[0.16em]"
           >
             Get Started
           </Link>

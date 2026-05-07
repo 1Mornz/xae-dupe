@@ -10,7 +10,7 @@ const fieldClass =
   "w-full rounded-[11px] border border-navy/[0.09] bg-white bg-linear-to-b from-white to-[#faf7f4] px-4 py-3 text-[0.92rem] font-medium tracking-[0.01em] text-navy shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_1px_2px_rgba(23,17,15,0.04)] outline-none transition-[border-color,box-shadow,background] duration-200 placeholder:text-boat-muted/55 focus:border-teal/35 focus:bg-white focus:shadow-[inset_0_1px_0_rgba(255,255,255,1),0_0_0_3px_rgba(255,121,54,0.12)]";
 
 const labelClass =
-  "mb-2 block text-[0.68rem] font-bold uppercase tracking-[0.18em] text-navy/55";
+  "mb-2 block text-[0.64rem] font-bold uppercase tracking-[0.12em] text-navy/55 sm:text-[0.68rem] sm:tracking-[0.18em]";
 
 const mockPlan = {
   name: "XAE Maintenance",
@@ -173,7 +173,7 @@ export function AccountAuth() {
 
   if (isRestoringSession) {
     return (
-      <div className="mx-auto w-full max-w-[440px] rounded-[20px] border border-navy/[0.07] bg-white p-8 shadow-[0_24px_48px_-12px_rgba(23,17,15,0.08)] md:p-10">
+      <div className="mx-auto w-full max-w-[440px] rounded-[16px] border border-navy/[0.07] bg-white p-5 shadow-[0_24px_48px_-12px_rgba(23,17,15,0.08)] sm:rounded-[20px] sm:p-8 md:p-10">
         <p className="text-[0.7rem] font-bold uppercase tracking-[0.22em] text-teal">
           Account
         </p>
@@ -193,14 +193,14 @@ export function AccountAuth() {
     return (
       <div className="mx-auto w-full max-w-6xl">
         <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-          <section className="overflow-hidden rounded-[28px] border border-navy/[0.07] bg-white shadow-[0_24px_48px_-12px_rgba(23,17,15,0.08)]">
-            <div className="bg-[radial-gradient(circle_at_top_left,rgba(255,121,54,0.18),transparent_36%),linear-gradient(135deg,#1d1714_0%,#2f211a_52%,#4c2b1f_100%)] px-8 py-8 text-white md:px-10">
+          <section className="overflow-hidden rounded-[18px] border border-navy/[0.07] bg-white shadow-[0_24px_48px_-12px_rgba(23,17,15,0.08)] sm:rounded-[28px]">
+            <div className="bg-[radial-gradient(circle_at_top_left,rgba(255,121,54,0.18),transparent_36%),linear-gradient(135deg,#1d1714_0%,#2f211a_52%,#4c2b1f_100%)] px-5 py-6 text-white sm:px-8 sm:py-8 md:px-10">
               <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
                 <div>
                   <p className="text-[0.7rem] font-bold uppercase tracking-[0.22em] text-white/72">
                     Subscription management
                   </p>
-                  <h1 className="mt-3 font-boat-head text-[clamp(2.4rem,5vw,4.2rem)] uppercase leading-[0.92] tracking-[0.05em]">
+                  <h1 className="mt-3 font-boat-head text-[clamp(2rem,11vw,4.2rem)] uppercase leading-[0.94] tracking-[0.03em] sm:leading-[0.92] sm:tracking-[0.05em]">
                     Detailing dashboard
                   </h1>
                   <p className="mt-3 max-w-xl text-[0.96rem] leading-relaxed text-white/80">
@@ -211,28 +211,28 @@ export function AccountAuth() {
                   type="button"
                   onClick={handleSignOut}
                   disabled={isLoading}
-                  className="inline-flex items-center justify-center rounded-full border border-white/20 px-5 py-3 text-[0.72rem] font-bold uppercase tracking-[0.18em] text-white transition hover:border-white/40 hover:bg-white/8 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex w-full items-center justify-center rounded-full border border-white/20 px-5 py-3 text-[0.72rem] font-bold uppercase tracking-[0.14em] text-white transition hover:border-white/40 hover:bg-white/8 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:tracking-[0.18em]"
                 >
                   {isLoading ? "Signing out..." : "Sign out"}
                 </button>
               </div>
 
               <div className="mt-8 grid gap-4 md:grid-cols-3">
-                <div className="rounded-[20px] border border-white/10 bg-white/8 p-5 backdrop-blur-sm">
+                <div className="rounded-[16px] border border-white/10 bg-white/8 p-4 backdrop-blur-sm sm:rounded-[20px] sm:p-5">
                   <p className="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-white/62">
                     Current plan
                   </p>
                   <p className="mt-3 text-2xl font-semibold">{mockPlan.name}</p>
                   <p className="mt-2 text-sm text-white/72">{mockPlan.cadence}</p>
                 </div>
-                <div className="rounded-[20px] border border-white/10 bg-white/8 p-5 backdrop-blur-sm">
+                <div className="rounded-[16px] border border-white/10 bg-white/8 p-4 backdrop-blur-sm sm:rounded-[20px] sm:p-5">
                   <p className="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-white/62">
                     Next service
                   </p>
                   <p className="mt-3 text-2xl font-semibold">{mockPlan.nextService}</p>
                   <p className="mt-2 text-sm text-white/72">{mockPlan.location}</p>
                 </div>
-                <div className="rounded-[20px] border border-white/10 bg-white/8 p-5 backdrop-blur-sm">
+                <div className="rounded-[16px] border border-white/10 bg-white/8 p-4 backdrop-blur-sm sm:rounded-[20px] sm:p-5">
                   <p className="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-white/62">
                     Upcoming bill
                   </p>
@@ -242,9 +242,9 @@ export function AccountAuth() {
               </div>
             </div>
 
-            <div className="grid gap-6 px-8 py-8 md:px-10 xl:grid-cols-[1fr_0.95fr]">
-              <section className="rounded-[24px] border border-navy/[0.07] bg-cream/55 p-6">
-                <div className="flex items-center justify-between gap-3">
+            <div className="grid gap-5 px-5 py-6 sm:gap-6 sm:px-8 sm:py-8 md:px-10 xl:grid-cols-[1fr_0.95fr]">
+              <section className="rounded-[18px] border border-navy/[0.07] bg-cream/55 p-5 sm:rounded-[24px] sm:p-6">
+                <div className="flex flex-col gap-3 min-[460px]:flex-row min-[460px]:items-center min-[460px]:justify-between">
                   <div>
                     <p className="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-navy/50">
                       Subscription snapshot
@@ -297,13 +297,13 @@ export function AccountAuth() {
                   {mockVisits.map((visit) => (
                     <div
                       key={`${visit.date}-${visit.status}`}
-                      className="flex items-center justify-between gap-4 rounded-[18px] border border-navy/[0.07] px-4 py-4"
+                      className="flex items-center justify-between gap-3 rounded-[16px] border border-navy/[0.07] px-4 py-4 sm:gap-4 sm:rounded-[18px]"
                     >
                       <div>
                         <p className="text-[0.95rem] font-semibold text-navy">{visit.date}</p>
                         <p className="mt-1 text-[0.84rem] text-boat-muted">{visit.window}</p>
                       </div>
-                      <span className="rounded-full bg-cream px-3 py-1 text-[0.68rem] font-bold uppercase tracking-[0.16em] text-navy/70">
+                      <span className="shrink-0 rounded-full bg-cream px-3 py-1 text-[0.62rem] font-bold uppercase tracking-[0.1em] text-navy/70 sm:text-[0.68rem] sm:tracking-[0.16em]">
                         {visit.status}
                       </span>
                     </div>
@@ -314,7 +314,7 @@ export function AccountAuth() {
           </section>
 
           <aside className="space-y-6">
-            <section className="rounded-[28px] border border-navy/[0.07] bg-white p-7 shadow-[0_24px_48px_-12px_rgba(23,17,15,0.08)]">
+            <section className="rounded-[18px] border border-navy/[0.07] bg-white p-5 shadow-[0_24px_48px_-12px_rgba(23,17,15,0.08)] sm:rounded-[28px] sm:p-7">
               <p className="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-navy/50">
                 Management actions
               </p>
@@ -334,7 +334,7 @@ export function AccountAuth() {
               </div>
             </section>
 
-            <section className="rounded-[28px] border border-dashed border-teal/35 bg-[#fff7f1] p-7">
+            <section className="rounded-[18px] border border-dashed border-teal/35 bg-[#fff7f1] p-5 sm:rounded-[28px] sm:p-7">
               <p className="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-teal">
                 Integration note
               </p>
@@ -350,7 +350,7 @@ export function AccountAuth() {
 
   return (
     <div className="mx-auto w-full max-w-[440px]">
-      <div className="rounded-[20px] border border-navy/[0.07] bg-white p-8 shadow-[0_24px_48px_-12px_rgba(23,17,15,0.08)] md:p-10">
+      <div className="rounded-[16px] border border-navy/[0.07] bg-white p-5 shadow-[0_24px_48px_-12px_rgba(23,17,15,0.08)] sm:rounded-[20px] sm:p-8 md:p-10">
         <p className="text-[0.7rem] font-bold uppercase tracking-[0.22em] text-teal">
           {isLogin ? "Welcome back" : "Join XAE"}
         </p>
@@ -413,7 +413,7 @@ export function AccountAuth() {
           <button
             type="submit"
             disabled={isLoading || !isConfigured}
-            className="mt-2 w-full rounded-full bg-teal py-3.5 text-[0.78rem] font-bold uppercase tracking-[0.2em] text-white transition-[background,box-shadow] hover:bg-[#e96728] hover:shadow-[0_12px_28px_rgba(255,121,54,0.22)] disabled:cursor-not-allowed disabled:opacity-60"
+            className="mt-2 w-full rounded-full bg-teal px-4 py-3.5 text-[0.76rem] font-bold uppercase tracking-[0.14em] text-white transition-[background,box-shadow] hover:bg-[#e96728] hover:shadow-[0_12px_28px_rgba(255,121,54,0.22)] disabled:cursor-not-allowed disabled:opacity-60 sm:text-[0.78rem] sm:tracking-[0.2em]"
           >
             {isLoading
               ? isLogin

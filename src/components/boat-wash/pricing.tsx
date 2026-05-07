@@ -3,7 +3,7 @@ import { PricingQuoteCalculator } from "./pricing-quote-calculator";
 
 export function Pricing() {
   return (
-    <section className="bg-foam px-8 py-20 lg:px-16 lg:py-28" id="pricing">
+    <section className="bg-foam px-5 py-16 sm:px-8 sm:py-20 lg:px-16 lg:py-28" id="pricing">
       <div className="mx-auto max-w-[1200px]">
         <Reveal>
           <div className="text-[0.72rem] font-bold uppercase tracking-[0.24em] text-teal">Service estimates</div>
@@ -24,7 +24,7 @@ export function Pricing() {
         </Reveal>
 
         <Reveal>
-          <div className="mt-8 flex items-start gap-4 rounded-[18px] border border-teal/12 bg-white px-8 py-6">
+          <div className="mt-8 flex items-start gap-3 rounded-[16px] border border-teal/12 bg-white px-5 py-5 sm:gap-4 sm:rounded-[18px] sm:px-8 sm:py-6">
             <svg
               className="mt-0.5 shrink-0 text-teal"
               width="18"

@@ -26,7 +26,7 @@ export default function AccountPage() {
     <>
       <Link
         href="/"
-        className="fixed left-6 top-6 z-50 inline-flex items-center gap-2 text-[0.82rem] font-semibold uppercase tracking-[0.14em] text-navy/55 transition-colors hover:text-navy md:left-10 md:top-10"
+        className="fixed left-4 top-4 z-50 inline-flex items-center gap-2 text-[0.76rem] font-semibold uppercase tracking-[0.1em] text-navy/55 transition-colors hover:text-navy sm:left-6 sm:top-6 sm:text-[0.82rem] sm:tracking-[0.14em] md:left-10 md:top-10"
       >
         <svg
           viewBox="0 0 24 24"
@@ -43,7 +43,7 @@ export default function AccountPage() {
         </svg>
         Back
       </Link>
-      <main className="min-h-screen bg-cream px-8 pb-24 pt-24 md:pt-28 lg:px-16">
+      <main className="min-h-screen bg-cream px-5 pb-20 pt-20 sm:px-8 sm:pb-24 sm:pt-24 md:pt-28 lg:px-16">
         <Suspense fallback={<AccountAuthFallback />}>
           <AccountAuth />
         </Suspense>

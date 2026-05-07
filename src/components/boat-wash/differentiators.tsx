@@ -29,9 +29,9 @@ function ShieldIcon() {
 
 export function Differentiators() {
   return (
-    <section className="bg-navy px-8 py-20 lg:px-16 lg:py-28">
+    <section className="bg-navy px-5 py-16 sm:px-8 sm:py-20 lg:px-16 lg:py-28">
       <div className="mx-auto max-w-[1200px]">
-        <div className="grid grid-cols-1 gap-16 lg:grid-cols-2 lg:items-center lg:gap-16">
+        <div className="grid grid-cols-1 gap-10 sm:gap-16 lg:grid-cols-2 lg:items-center lg:gap-16">
           <Reveal>
             <div className="text-[0.72rem] font-bold uppercase tracking-[0.24em] text-teal">Why XAE</div>
             <h2 className="mt-4 font-boat-head text-[clamp(2.7rem,5vw,4.5rem)] font-normal uppercase leading-[0.95] tracking-[0.03em] text-white">
@@ -44,8 +44,8 @@ export function Differentiators() {
               each service around the asset, the environment it lives in, and the standard you expect when the
               work is complete.
             </p>
-            <div className="mt-10 flex flex-col gap-5">
-              <div className="flex gap-5">
+            <div className="mt-8 flex flex-col gap-5 sm:mt-10">
+              <div className="flex gap-4 sm:gap-5">
                 <div className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full border border-teal/30 bg-teal/15">
                   <LayersIcon />
                 </div>
@@ -59,7 +59,7 @@ export function Differentiators() {
                   </p>
                 </div>
               </div>
-              <div className="flex gap-5">
+              <div className="flex gap-4 sm:gap-5">
                 <div className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full border border-teal/30 bg-teal/15">
                   <CheckCircleIcon />
                 </div>
@@ -73,7 +73,7 @@ export function Differentiators() {
                   </p>
                 </div>
               </div>
-              <div className="flex gap-5">
+              <div className="flex gap-4 sm:gap-5">
                 <div className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full border border-teal/30 bg-teal/15">
                   <ShieldIcon />
                 </div>
@@ -91,7 +91,7 @@ export function Differentiators() {
           </Reveal>
 
           <Reveal className="delay-200">
-            <div className="rounded-[20px] border border-teal/20 bg-gradient-to-br from-teal/15 to-water/45 p-10">
+            <div className="rounded-[16px] border border-teal/20 bg-gradient-to-br from-teal/15 to-water/45 p-5 sm:rounded-[20px] sm:p-10">
               <div className="mb-5 inline-block rounded-full bg-teal/20 px-3.5 py-1 text-[0.7rem] font-bold uppercase tracking-[0.18em] text-teal">
                 XAE Standard
               </div>
@@ -108,9 +108,9 @@ export function Differentiators() {
                 ].map((row, i) => (
                   <div
                     key={row.label}
-                    className={`flex gap-4 ${i < 4 ? "border-b border-white/[0.07] pb-4" : ""}`}
+                    className={`flex flex-col gap-1.5 min-[460px]:flex-row min-[460px]:gap-4 ${i < 4 ? "border-b border-white/[0.07] pb-4" : ""}`}
                   >
-                    <div className="min-w-[90px] text-[0.72rem] font-bold uppercase tracking-[0.18em] text-teal">
+                    <div className="min-w-[90px] text-[0.68rem] font-bold uppercase tracking-[0.14em] text-teal sm:text-[0.72rem] sm:tracking-[0.18em]">
                       {row.label}
                     </div>
                     <div className="text-[0.88rem] leading-[1.6] text-white/60">{row.value}</div>

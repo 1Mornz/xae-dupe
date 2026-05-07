@@ -84,7 +84,7 @@ const preferredDayOptions = [
 ] as const;
 
 const labelClass =
-  "mb-2 block text-[0.68rem] font-bold uppercase tracking-[0.18em] text-navy/55";
+  "mb-2 block text-[0.64rem] font-bold uppercase tracking-[0.12em] text-navy/55 sm:text-[0.68rem] sm:tracking-[0.18em]";
 
 const fieldSurface =
   "w-full rounded-[11px] border border-navy/[0.09] bg-white bg-linear-to-b from-white to-[#faf7f4] py-[0.7rem] pl-4 pr-4 text-[0.92rem] font-medium tracking-[0.01em] text-navy shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_1px_2px_rgba(23,17,15,0.04)] outline-none transition-[border-color,box-shadow,background] duration-200 placeholder:text-boat-muted/55 placeholder:font-normal focus:border-teal/35 focus:bg-white focus:shadow-[inset_0_1px_0_rgba(255,255,255,1),0_0_0_3px_rgba(255,121,54,0.12)]";
@@ -173,9 +173,9 @@ export function PricingQuoteCalculator() {
   return (
     <div
       id="quote-calculator"
-      className="rounded-[20px] border border-navy/[0.07] bg-white p-8 shadow-[0_24px_48px_-12px_rgba(23,17,15,0.08),0_12px_24px_-8px_rgba(23,17,15,0.04)] lg:p-11"
+      className="rounded-[16px] border border-navy/[0.07] bg-white p-5 shadow-[0_24px_48px_-12px_rgba(23,17,15,0.08),0_12px_24px_-8px_rgba(23,17,15,0.04)] sm:rounded-[20px] sm:p-8 lg:p-11"
     >
-      <div className="flex flex-col gap-3 border-b border-navy/[0.06] pb-8 md:flex-row md:items-end md:justify-between">
+      <div className="flex flex-col gap-3 border-b border-navy/[0.06] pb-6 sm:pb-8 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="text-[0.7rem] font-bold uppercase tracking-[0.22em] text-teal">Private estimate</p>
           <h3 className="mt-2.5 font-boat-head text-[clamp(1.65rem,3.5vw,2.25rem)] uppercase leading-[1.05] tracking-[0.04em] text-navy">
@@ -188,9 +188,9 @@ export function PricingQuoteCalculator() {
         </p>
       </div>
 
-      <div className="mt-9 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,340px)] lg:gap-14">
-        <div className="space-y-7">
-          <div className="grid gap-6 sm:grid-cols-2">
+      <div className="mt-7 grid gap-7 sm:mt-9 sm:gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,340px)] lg:gap-14">
+        <div className="space-y-6 sm:space-y-7">
+          <div className="grid gap-5 sm:grid-cols-2 sm:gap-6">
             <div>
               <label htmlFor="quote-service" className={labelClass}>
                 Service type <span className="text-teal">*</span>
@@ -226,7 +226,7 @@ export function PricingQuoteCalculator() {
           </div>
 
           <details className="group overflow-hidden rounded-[14px] border border-navy/[0.08] bg-linear-to-b from-[#fcfaf8] to-[#f7f2ed] shadow-[inset_0_1px_0_rgba(255,255,255,0.65)]">
-            <summary className="cursor-pointer list-none px-5 py-4 text-[0.84rem] font-semibold tracking-[0.02em] text-navy transition-colors hover:text-navy [&::-webkit-details-marker]:hidden">
+            <summary className="cursor-pointer list-none px-4 py-4 text-[0.84rem] font-semibold tracking-[0.02em] text-navy transition-colors hover:text-navy sm:px-5 [&::-webkit-details-marker]:hidden">
               <span className="flex items-center justify-between gap-3">
                 <span>Additional details for your visit</span>
                 <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-navy/[0.08] bg-white/80 text-navy/40 transition-transform duration-200 group-open:rotate-180">
@@ -234,8 +234,8 @@ export function PricingQuoteCalculator() {
                 </span>
               </span>
             </summary>
-            <div className="space-y-6 border-t border-navy/[0.06] px-5 pb-5 pt-6">
-              <div className="grid gap-6 sm:grid-cols-2">
+            <div className="space-y-5 border-t border-navy/[0.06] px-4 pb-5 pt-5 sm:space-y-6 sm:px-5 sm:pt-6">
+              <div className="grid gap-5 sm:grid-cols-2 sm:gap-6">
                 <div>
                   <label htmlFor="quote-boat-type" className={labelClass}>
                     Asset type
@@ -279,7 +279,7 @@ export function PricingQuoteCalculator() {
                   placeholder="Make, model, color, finish concerns, notable features..."
                 />
               </div>
-              <div className="grid gap-6 sm:grid-cols-2">
+              <div className="grid gap-5 sm:grid-cols-2 sm:gap-6">
                 <div>
                   <label htmlFor="quote-condition" className={labelClass}>
                     Condition
@@ -313,7 +313,7 @@ export function PricingQuoteCalculator() {
                   </PremiumSelect>
                 </div>
               </div>
-              <div className="grid gap-6 sm:grid-cols-2">
+              <div className="grid gap-5 sm:grid-cols-2 sm:gap-6">
                 <div>
                   <label htmlFor="quote-location" className={labelClass}>
                     Location / access
@@ -347,7 +347,7 @@ export function PricingQuoteCalculator() {
                   </PremiumSelect>
                 </div>
               </div>
-              <div className="grid gap-6 sm:grid-cols-2">
+              <div className="grid gap-5 sm:grid-cols-2 sm:gap-6">
                 <div>
                   <label htmlFor="quote-coverage" className={labelClass}>
                     Work environment
@@ -382,7 +382,7 @@ export function PricingQuoteCalculator() {
           </details>
         </div>
 
-        <aside className="flex flex-col justify-between rounded-[16px] bg-navy p-7 text-white ring-1 ring-white/10 lg:min-h-[300px]">
+        <aside className="flex flex-col justify-between rounded-[14px] bg-navy p-5 text-white ring-1 ring-white/10 sm:rounded-[16px] sm:p-7 lg:min-h-[300px]">
           <div>
             <p className="text-[0.65rem] font-bold uppercase tracking-[0.24em] text-white/40">Your estimate</p>
 
@@ -424,7 +424,7 @@ export function PricingQuoteCalculator() {
 
             <div className="mt-8" role="radiogroup" aria-label="Visit frequency">
               <p className="text-[0.6rem] font-bold uppercase tracking-[0.2em] text-white/35">Visit cadence</p>
-              <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+              <div className="mt-3 grid grid-cols-2 gap-2 min-[520px]:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
                 {scheduleOptions.map((opt) => {
                   const selected = schedule === opt.id;
                   return (
@@ -439,7 +439,7 @@ export function PricingQuoteCalculator() {
                         role="radio"
                         aria-checked={selected}
                         onClick={() => setSchedule(opt.id)}
-                        className={`flex min-h-[4.5rem] flex-col items-center justify-center rounded-[11px] border px-1.5 py-2.5 text-center transition-[background,border-color,box-shadow] ${
+                        className={`flex min-h-[4.25rem] flex-col items-center justify-center rounded-[11px] border px-1.5 py-2.5 text-center transition-[background,border-color,box-shadow] sm:min-h-[4.5rem] ${
                           selected
                             ? "border-teal/80 bg-white/[0.12] shadow-[0_0_0_1px_rgba(255,121,54,0.35)]"
                             : "border-white/[0.1] bg-white/[0.04] hover:border-white/20 hover:bg-white/[0.07]"
@@ -461,7 +461,7 @@ export function PricingQuoteCalculator() {
           <div className="mt-8 w-full shrink-0">
             <Link
               href="/account?mode=signup"
-              className="block w-full rounded-full bg-teal py-3.5 text-center text-[0.78rem] font-bold uppercase tracking-[0.2em] text-white transition-[background,transform,box-shadow] hover:bg-[#e96728] hover:shadow-[0_12px_28px_rgba(255,121,54,0.22)]"
+              className="block w-full rounded-full bg-teal px-4 py-3.5 text-center text-[0.74rem] font-bold uppercase tracking-[0.14em] text-white transition-[background,transform,box-shadow] hover:bg-[#e96728] hover:shadow-[0_12px_28px_rgba(255,121,54,0.22)] sm:text-[0.78rem] sm:tracking-[0.2em]"
             >
               Complete my booking
             </Link>

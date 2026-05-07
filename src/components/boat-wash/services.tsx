@@ -27,7 +27,7 @@ function ServiceList({ items }: { items: string[] }) {
 
 function ServiceImage({ src, alt }: { src: string; alt: string }) {
   return (
-    <div className="relative h-[240px] overflow-hidden bg-water lg:h-[240px]">
+    <div className="relative h-[210px] overflow-hidden bg-water sm:h-[240px] lg:h-[240px]">
       <div
         className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(180deg,rgba(9,8,7,.04)_0%,rgba(9,8,7,.16)_100%),linear-gradient(135deg,rgba(255,121,54,.16)_0%,transparent_60%)]"
         aria-hidden
@@ -39,7 +39,7 @@ function ServiceImage({ src, alt }: { src: string; alt: string }) {
 
 export function Services() {
   return (
-    <section className="bg-cream px-8 py-20 lg:px-16 lg:py-28" id="services">
+    <section className="bg-cream px-5 py-16 sm:px-8 sm:py-20 lg:px-16 lg:py-28" id="services">
       <div className="mx-auto max-w-[1200px]">
         <Reveal>
           <div className="text-[0.72rem] font-bold uppercase tracking-[0.24em] text-teal">What We Offer</div>
@@ -55,9 +55,9 @@ export function Services() {
           <div className="my-6 h-[3px] w-12 bg-teal" />
         </Reveal>
 
-        <div className="mt-16 grid grid-cols-1 gap-8 lg:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:mt-16 sm:gap-8 lg:grid-cols-2">
           <Reveal className="lg:col-span-2">
-            <article className="group overflow-hidden rounded-[18px] border border-teal/12 bg-white transition-[box-shadow,transform] duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_60px_rgba(31,17,12,0.14)] lg:grid lg:grid-cols-[1.2fr_1fr]">
+            <article className="group overflow-hidden rounded-[14px] border border-teal/12 bg-white transition-[box-shadow,transform] duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_60px_rgba(31,17,12,0.14)] sm:rounded-[18px] lg:grid lg:grid-cols-[1.2fr_1fr]">
               <div className="relative min-h-[200px] overflow-hidden bg-water lg:min-h-[300px]">
                 <div
                   className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(180deg,rgba(9,8,7,.04)_0%,rgba(9,8,7,.16)_100%),linear-gradient(135deg,rgba(255,121,54,.16)_0%,transparent_60%)]"
@@ -71,11 +71,11 @@ export function Services() {
                   sizes="(max-width: 1024px) 100vw, 60vw"
                 />
               </div>
-              <div className="p-8">
+              <div className="p-6 sm:p-8">
                 <div className="mb-4 inline-block rounded-full border border-teal/28 bg-teal/10 px-3 py-1 text-[0.68rem] font-bold uppercase tracking-[0.15em] text-teal">
                   Full Detail
                 </div>
-                <h3 className="mb-3 font-boat-head text-[2rem] font-normal uppercase tracking-[0.03em] text-navy">
+                <h3 className="mb-3 font-boat-head text-[1.7rem] font-normal uppercase tracking-[0.03em] text-navy sm:text-[2rem]">
                   Interior + Exterior Care
                 </h3>
                 <p className="mb-5 text-[0.92rem] leading-[1.7] text-boat-muted">
@@ -89,16 +89,16 @@ export function Services() {
 
           {xaeServices.map((service, index) => (
           <Reveal key={service.slug} className={index === 1 ? "delay-100" : index === 2 ? "delay-200" : ""}>
-            <article className="overflow-hidden rounded-[18px] border border-teal/12 bg-white transition-[box-shadow,transform] duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_60px_rgba(31,17,12,0.14)]">
+            <article className="overflow-hidden rounded-[14px] border border-teal/12 bg-white transition-[box-shadow,transform] duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_60px_rgba(31,17,12,0.14)] sm:rounded-[18px]">
               <ServiceImage
                 src={service.image}
                 alt={service.imageAlt}
               />
-              <div className="p-8">
+              <div className="p-6 sm:p-8">
                 <div className="mb-4 inline-block rounded-full border border-teal/28 bg-teal/10 px-3 py-1 text-[0.68rem] font-bold uppercase tracking-[0.15em] text-teal">
                   {service.eyebrow}
                 </div>
-                <h3 className="mb-3 font-boat-head text-[2rem] font-normal uppercase tracking-[0.03em] text-navy">
+                <h3 className="mb-3 font-boat-head text-[1.7rem] font-normal uppercase tracking-[0.03em] text-navy sm:text-[2rem]">
                   {service.shortTitle}
                 </h3>
                 <p className="mb-5 text-[0.92rem] leading-[1.7] text-boat-muted">
@@ -106,7 +106,7 @@ export function Services() {
                 </p>
                 <Link
                   href={`/services/${service.slug}`}
-                  className="mt-6 inline-flex rounded-full bg-navy px-5 py-3 text-[0.75rem] font-bold uppercase tracking-[0.16em] text-white transition-colors hover:bg-teal"
+                  className="mt-6 inline-flex w-full justify-center rounded-full bg-navy px-5 py-3 text-center text-[0.72rem] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-teal min-[420px]:w-auto sm:text-[0.75rem] sm:tracking-[0.16em]"
                 >
                   View {service.shortTitle}
                 </Link>

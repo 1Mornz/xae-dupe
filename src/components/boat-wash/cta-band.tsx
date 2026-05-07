@@ -17,7 +17,7 @@ export function CtaBand() {
 
   return (
     <div
-      className="relative overflow-hidden bg-gradient-to-br from-deep via-[#25140f] to-water px-8 py-24 text-center lg:px-16"
+      className="relative overflow-hidden bg-gradient-to-br from-deep via-[#25140f] to-water px-5 py-18 text-center sm:px-8 sm:py-24 lg:px-16"
       id="contact"
     >
       <div
@@ -25,7 +25,7 @@ export function CtaBand() {
         aria-hidden
       />
       <div className="relative z-[1] mx-auto max-w-[1200px]">
-        <h2 className="mb-4 font-boat-script text-[clamp(3.1rem,6vw,5.1rem)] font-bold leading-[0.92] text-teal">
+        <h2 className="mb-4 font-boat-script text-[clamp(2.75rem,13vw,5.1rem)] font-bold leading-[0.95] text-teal sm:leading-[0.92]">
           Ready for a detail that
           <br />
           <em className="text-white/95 italic">looks properly finished?</em>
@@ -36,24 +36,24 @@ export function CtaBand() {
 
         {!sent ? (
           <form
-            className="mx-auto flex max-w-[520px] flex-wrap items-center justify-center gap-3"
+            className="mx-auto flex max-w-[520px] flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center"
             onSubmit={handleSubmit}
           >
             <input
               name="name"
               type="text"
               placeholder="Your name"
-              className="min-w-[200px] flex-1 rounded-full border border-teal/20 bg-white/10 px-5 py-3.5 font-boat-body text-[0.9rem] text-white outline-none transition-[border-color] placeholder:text-white/35 focus:border-teal/70"
+              className="w-full min-w-0 flex-1 rounded-full border border-teal/20 bg-white/10 px-5 py-3.5 font-boat-body text-[0.9rem] text-white outline-none transition-[border-color] placeholder:text-white/35 focus:border-teal/70 sm:min-w-[200px]"
             />
             <input
               name="phone"
               type="tel"
               placeholder="Phone number (text preferred)"
-              className="min-w-[200px] flex-1 rounded-full border border-teal/20 bg-white/10 px-5 py-3.5 font-boat-body text-[0.9rem] text-white outline-none transition-[border-color] placeholder:text-white/35 focus:border-teal/70"
+              className="w-full min-w-0 flex-1 rounded-full border border-teal/20 bg-white/10 px-5 py-3.5 font-boat-body text-[0.9rem] text-white outline-none transition-[border-color] placeholder:text-white/35 focus:border-teal/70 sm:min-w-[200px]"
             />
             <button
               type="submit"
-              className="rounded-full border-none bg-teal px-8 py-3.5 font-boat-body text-[0.82rem] font-bold uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#e96728]"
+              className="w-full rounded-full border-none bg-teal px-8 py-3.5 font-boat-body text-[0.78rem] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#e96728] sm:w-auto sm:text-[0.82rem] sm:tracking-[0.18em]"
             >
               Get My Quote
             </button>

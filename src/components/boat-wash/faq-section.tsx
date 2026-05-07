@@ -71,7 +71,7 @@ export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section className="bg-cream px-8 py-20 lg:px-16 lg:py-28" id="faq">
+    <section className="bg-cream px-5 py-16 sm:px-8 sm:py-20 lg:px-16 lg:py-28" id="faq">
       <div className="mx-auto max-w-[1200px]">
         <Reveal>
           <div className="text-[0.72rem] font-bold uppercase tracking-[0.24em] text-teal">FAQ</div>
@@ -85,7 +85,7 @@ export function FaqSection() {
           <div className="my-6 h-[3px] w-12 bg-teal" />
         </Reveal>
 
-        <div className="mt-16 grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 gap-3 sm:mt-16 sm:gap-4 lg:grid-cols-2">
           {faqs.map((item, index) => {
             const open = openIndex === index;
             return (
@@ -93,7 +93,7 @@ export function FaqSection() {
                 <div className="overflow-hidden rounded-[14px] border border-teal/12 bg-white">
                   <button
                     type="button"
-                    className={`flex w-full cursor-pointer items-center justify-between gap-4 border-none bg-transparent px-6 py-5 text-left font-boat-body text-[0.9rem] font-medium text-navy transition-colors hover:bg-[#fff5ef] ${
+                    className={`flex w-full cursor-pointer items-center justify-between gap-4 border-none bg-transparent px-4 py-4 text-left font-boat-body text-[0.88rem] font-medium leading-snug text-navy transition-colors hover:bg-[#fff5ef] sm:px-6 sm:py-5 sm:text-[0.9rem] ${
                       open ? "bg-[#fff5ef]" : ""
                     }`}
                     aria-expanded={open}
@@ -107,7 +107,7 @@ export function FaqSection() {
                       open ? "grid-rows-[1fr] pb-5" : "grid-rows-[0fr]"
                     }`}
                   >
-                    <div className="min-h-0 overflow-hidden px-6">
+                    <div className="min-h-0 overflow-hidden px-4 sm:px-6">
                       <p className="text-[0.88rem] leading-[1.75] text-boat-muted">{item.a}</p>
                     </div>
                   </div>

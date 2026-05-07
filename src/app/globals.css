@@ -57,11 +57,19 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
   body {
     @apply bg-cream text-boat-text font-boat-body antialiased overflow-x-hidden;
     background-image:
       radial-gradient(circle at top left, rgb(255 121 54 / 0.07), transparent 28%),
       linear-gradient(180deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.55));
+  }
+  img,
+  svg,
+  video,
+  canvas {
+    max-width: 100%;
   }
 }
