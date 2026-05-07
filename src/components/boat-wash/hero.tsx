@@ -46,7 +46,7 @@ export function Hero() {
       </svg>
 
       <div className="relative z-[2] mx-auto grid w-full max-w-[1200px] grid-cols-1 items-center gap-10 px-8 pb-24 pt-32 lg:grid-cols-[minmax(0,680px)_minmax(320px,460px)] lg:gap-14 lg:px-16 lg:pt-32">
-        <div className="relative z-[2]">
+        <div className="relative z-20">
           <div
             className="mb-8 inline-block rounded-full border border-teal/35 bg-teal/10 px-4 py-2 text-[0.72rem] font-bold uppercase tracking-[0.24em] text-teal animate-[fade-up_0.8s_cubic-bezier(0.25,0.46,0.45,0.94)_both]"
           >
@@ -104,7 +104,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="relative z-[2] w-full max-w-[560px] justify-self-stretch lg:max-w-none lg:w-[min(100%,460px)] lg:justify-self-end">
+        <div className="relative z-10 w-full max-w-[560px] justify-self-stretch lg:max-w-none lg:w-[min(100%,460px)] lg:justify-self-end">
           <div
             className="pointer-events-none absolute rounded-[28px] border border-white/12"
             style={{ inset: "-18px 18px 18px -18px" }}
