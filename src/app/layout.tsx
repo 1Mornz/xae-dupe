@@ -25,9 +25,17 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Boat Wash LLC — Mobile Boat Cleaning and Seasonal Upkeep",
+  title: "XAE Detailing — Aircraft, Boat, and Vehicle Detailing",
   description:
-    "Subscription-based interior and exterior boat cleaning for seasonal upkeep, surface care, and mobile service to your dock, lift, marina, or trailer.",
+    "Professional detailing for planes, boats, cars, trucks, and specialty vehicles with interior care, exterior cleaning, correction, protection, and maintenance service.",
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/images/xae-mark.svg", type: "image/svg+xml" },
+    ],
+    shortcut: "/favicon.svg",
+    apple: "/images/xae-mark.svg",
+  },
 };
 
 export default function RootLayout({

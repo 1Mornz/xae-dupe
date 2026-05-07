@@ -10,9 +10,9 @@ export function Pricing() {
         </Reveal>
         <Reveal className="delay-100">
           <h2 className="mt-4 font-boat-head text-[clamp(2.7rem,5vw,4.5rem)] font-normal uppercase leading-[0.95] tracking-[0.03em] text-navy">
-            Your rate,
+            Your detail,
             <br />
-            privately estimated.
+            professionally scoped.
           </h2>
         </Reveal>
         <Reveal className="delay-200">
@@ -40,11 +40,10 @@ export function Pricing() {
               <line x1="12" y1="16" x2="12.01" y2="16" />
             </svg>
             <p className="text-[0.88rem] leading-[1.7] text-boat-muted">
-              <strong className="text-boat-text">How it works:</strong> Your maintenance estimate reflects the
-              service scope and vessel details you provide without exposing a simple per-foot formula. Moderate
-              or heavy condition, spring cleaning, storage prep, special marina access, or storage yard access
-              may require a quick quote before we commit. After service, we can send a photo summary and Stripe
-              invoice link so payment stays simple.
+              <strong className="text-boat-text">How it works:</strong> Simple maintenance estimates can be
+              previewed here, while aircraft, specialty vehicles, heavy correction, coating work, and unusual
+              access are quoted after a quick review. We confirm scope before work begins and can send a photo
+              summary after service.
             </p>
           </div>
         </Reveal>

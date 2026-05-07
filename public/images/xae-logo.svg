@@ -1,0 +1,20 @@
+<svg width="720" height="220" viewBox="0 0 720 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">XAE Detailing logo</title>
+  <desc id="desc">A sharp XAE wordmark with orange detailing accent lines.</desc>
+  <rect width="720" height="220" fill="none"/>
+  <g filter="url(#softShadow)">
+    <path d="M63 153L132 43H181L111 153H63Z" fill="#FFFFFF"/>
+    <path d="M190 153L121 43H170L239 153H190Z" fill="#FF7936"/>
+    <path d="M260 153L322 43H372L434 153H386L375 132H318L307 153H260ZM335 99H358L346 75L335 99Z" fill="#FFFFFF"/>
+    <path d="M461 43H625V80H509V84H607V116H509V120H625V153H461V43Z" fill="#FFFFFF"/>
+    <path d="M71 174H626" stroke="#FF7936" stroke-width="8" stroke-linecap="round"/>
+    <path d="M72 192H243" stroke="#FFFFFF" stroke-opacity="0.42" stroke-width="4" stroke-linecap="round"/>
+    <path d="M455 192H626" stroke="#FFFFFF" stroke-opacity="0.42" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <text x="360" y="207" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.72" font-family="Manrope, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="12">DETAILING</text>
+  <defs>
+    <filter id="softShadow" x="39" y="28" width="610" height="168" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#000000" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+</svg>

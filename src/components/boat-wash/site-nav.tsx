@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { xaeServices } from "@/lib/xae-services";
 
 export function SiteNav() {
   const [scrolled, setScrolled] = useState(false);
@@ -22,24 +23,54 @@ export function SiteNav() {
           : "border-transparent bg-transparent"
       }`}
     >
-      <Link href="/" className="inline-flex shrink-0 items-center" aria-label="Boat Wash home">
+      <Link href="/" className="inline-flex shrink-0 items-center" aria-label="XAE Detailing home">
         <Image
-          src="/images/boatwash-logo-source.png"
-          alt="Boat Wash logo"
-          width={1024}
-          height={1024}
-          className="h-[75px] w-auto"
+          src="/images/xae-logo.svg"
+          alt="XAE Detailing logo"
+          width={720}
+          height={220}
+          className="h-[58px] w-auto md:h-[66px]"
           priority
         />
       </Link>
       <ul className="flex list-none items-center gap-4 md:gap-10">
-        <li className="hidden md:block">
-          <Link
-            href="/#services"
-            className="text-[0.85rem] font-semibold uppercase tracking-[0.16em] text-white/75 transition-colors hover:text-white"
+        <li className="group relative hidden md:block">
+          <button
+            type="button"
+            className="flex items-center gap-2 text-[0.85rem] font-semibold uppercase tracking-[0.16em] text-white/75 transition-colors hover:text-white"
+            aria-haspopup="true"
           >
             Services
-          </Link>
+            <svg
+              viewBox="0 0 24 24"
+              className="size-3.5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden
+            >
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+          <div className="invisible absolute left-1/2 top-full mt-4 w-52 -translate-x-1/2 rounded-[14px] border border-white/10 bg-deep/96 p-2 opacity-0 shadow-[0_18px_45px_rgba(0,0,0,0.35)] backdrop-blur-md transition-[opacity,visibility,transform] group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+            <Link
+              href="/#services"
+              className="block rounded-[10px] px-4 py-3 text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-white/58 transition-colors hover:bg-white/8 hover:text-white"
+            >
+              Overview
+            </Link>
+            {xaeServices.map((service) => (
+              <Link
+                key={service.slug}
+                href={`/services/${service.slug}`}
+                className="block rounded-[10px] px-4 py-3 text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-white/58 transition-colors hover:bg-white/8 hover:text-white"
+              >
+                {service.shortTitle}
+              </Link>
+            ))}
+          </div>
         </li>
         <li className="hidden md:block">
           <Link

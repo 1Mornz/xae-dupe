@@ -33,15 +33,16 @@ export function Differentiators() {
       <div className="mx-auto max-w-[1200px]">
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-2 lg:items-center lg:gap-16">
           <Reveal>
-            <div className="text-[0.72rem] font-bold uppercase tracking-[0.24em] text-teal">Why Boat Wash</div>
+            <div className="text-[0.72rem] font-bold uppercase tracking-[0.24em] text-teal">Why XAE</div>
             <h2 className="mt-4 font-boat-head text-[clamp(2.7rem,5vw,4.5rem)] font-normal uppercase leading-[0.95] tracking-[0.03em] text-white">
-              Not just clean.
+              Not just washed.
               <br />
-              Easier to maintain.
+              Finished and protected.
             </h2>
             <p className="mt-5 text-[0.95rem] leading-[1.8] text-white/55">
-              Most cleaners treat the surface. Our marine-safe process works into textured and porous materials,
-              lifts buildup from the places it hides, and helps the boat stay cleaner between regular visits.
+              Professional detailing is surface care, material care, and protection in one workflow. We build
+              each service around the asset, the environment it lives in, and the standard you expect when the
+              work is complete.
             </p>
             <div className="mt-10 flex flex-col gap-5">
               <div className="flex gap-5">
@@ -50,10 +51,11 @@ export function Differentiators() {
                 </div>
                 <div>
                   <h4 className="font-boat-head text-[1.35rem] font-normal uppercase tracking-[0.03em] text-white">
-                    Fully Mobile
+                    Detail-Specific Scope
                   </h4>
                   <p className="text-[0.87rem] leading-[1.65] text-white/45">
-                    We come to your dock, marina, lift, or trailer. No hauling, no drop-off, no downtime.
+                    Boats, aircraft, and vehicles all need different products, tools, access planning, and finish
+                    expectations. We quote and service them accordingly.
                   </p>
                 </div>
               </div>
@@ -63,11 +65,11 @@ export function Differentiators() {
                 </div>
                 <div>
                   <h4 className="font-boat-head text-[1.35rem] font-normal uppercase tracking-[0.03em] text-white">
-                    Nothing Extra Without Your Approval
+                    Clear Approval Before Add-Ons
                   </h4>
                   <p className="text-[0.87rem] leading-[1.65] text-white/45">
-                    We always communicate before doing any work beyond the agreed scope. No surprises on your
-                    invoice.
+                    Correction, coatings, heavy cleanup, odor treatment, or seasonal prep are discussed before
+                    additional work begins.
                   </p>
                 </div>
               </div>
@@ -77,11 +79,11 @@ export function Differentiators() {
                 </div>
                 <div>
                   <h4 className="font-boat-head text-[1.35rem] font-normal uppercase tracking-[0.03em] text-white">
-                    Safe for Family, Boat, and Water
+                    Professional Surface Care
                   </h4>
                   <p className="text-[0.87rem] leading-[1.65] text-white/45">
-                    Non-toxic, biodegradable, phosphate-free formula. Safe for upholstery stitching, all marine
-                    surfaces, and the lake itself.
+                    We match cleaners, conditioners, polishes, and protectants to the material instead of using a
+                    one-size-fits-all wash.
                   </p>
                 </div>
               </div>
@@ -91,18 +93,18 @@ export function Differentiators() {
           <Reveal className="delay-200">
             <div className="rounded-[20px] border border-teal/20 bg-gradient-to-br from-teal/15 to-water/45 p-10">
               <div className="mb-5 inline-block rounded-full bg-teal/20 px-3.5 py-1 text-[0.7rem] font-bold uppercase tracking-[0.18em] text-teal">
-                Boat Wash Formula
+                XAE Standard
               </div>
               <h3 className="mb-6 font-boat-head text-[2rem] font-normal uppercase tracking-[0.04em] text-white">
-                The Boat Wash Solution
+                The Detailing Method
               </h3>
               <div className="flex flex-col gap-4">
                 {[
-                  { label: "Formula", value: "Non-toxic, biodegradable, phosphate-free. Safe for frequent use on all marine surfaces." },
-                  { label: "Action", value: "Works into seams, storage areas, upholstery, and textured marine surfaces where buildup tends to collect." },
-                  { label: "Result", value: "Regular visits help keep the boat cleaner, drier, and easier to maintain over time." },
-                  { label: "Coverage", value: "Vinyl, upholstery, fabrics, storage areas, bilge, enclosed spaces — everywhere mold develops." },
-                  { label: "Maintain", value: "A light conditioning step helps slow the return of grime between service visits." },
+                  { label: "Inspect", value: "Review condition, materials, access, sensitive areas, and the finish standard before products touch the surface." },
+                  { label: "Clean", value: "Remove dirt, stains, water spots, embedded buildup, and residue with surface-appropriate methods." },
+                  { label: "Correct", value: "Polish, brighten, extract, and refine where the scope calls for more than a maintenance clean." },
+                  { label: "Protect", value: "Apply waxes, sealants, coatings, conditioners, or dressing based on use and environment." },
+                  { label: "Maintain", value: "Set a practical cadence so the finish stays easier to care for between full details." },
                 ].map((row, i) => (
                   <div
                     key={row.label}

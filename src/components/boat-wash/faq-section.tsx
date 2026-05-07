@@ -7,48 +7,48 @@ type FaqItem = { q: string; a: string };
 
 const faqs: FaqItem[] = [
   {
-    q: "Do you come to me, or do I drop the boat off?",
-    a: "We are fully mobile. We come to your dock, marina, storage facility, lift, or trailer. Storage yards and some marinas may require owner approval, gate access, or facility permission, which we confirm before scheduling.",
+    q: "What does XAE Detailing work on?",
+    a: "We detail boats, aircraft, cars, trucks, SUVs, and specialty vehicles. The products, process, access plan, and quote are adjusted to the asset and condition.",
+  },
+  {
+    q: "Do you come to me, or do I drop off?",
+    a: "It depends on the service. Many boat and vehicle details can be mobile, while aircraft and correction-heavy jobs may need hangar, garage, or facility coordination. We confirm access before scheduling.",
   },
   {
     q: "Do I need to be present during the service?",
-    a: "No. As long as we have access to the boat, we can handle everything and keep you updated via text. Most clients are not present during service.",
+    a: "Not always. If we have approved access and clear instructions, we can complete the work and keep you updated. Some aircraft, facility, or specialty jobs may require an owner or operator contact on-site.",
   },
   {
-    q: "Are your products safe for my family and the water?",
-    a: "Yes. We use a non-toxic, biodegradable, phosphate-free solution that is safe for your boat, upholstery stitching, all marine surfaces, your family, and the lake environment.",
+    q: "Are your products safe for delicate surfaces?",
+    a: "We choose products based on the material, not a generic wash routine. Paint, gel coat, vinyl, leather, plastics, glass, aluminum, carpet, and brightwork each get handled with the right level of care.",
   },
   {
-    q: "Will the interior be left wet after cleaning?",
-    a: "No. We use minimal water and dry all surfaces thoroughly before we leave. Preventing moisture buildup is the whole point of the service, so we take this seriously.",
-  },
-  {
-    q: "Can you clean my boat while it's in the water?",
-    a: "Yes. We can clean exterior surfaces down to the waterline and do our best to address algae below the waterline as well. Full correction services and deep cleaning require the boat to be on a lift or trailer.",
+    q: "Can you do paint correction or ceramic coating?",
+    a: "Yes. Correction and coating work are quoted separately because condition, size, access, and finish goals change the process. We review the surface first and explain the options.",
   },
   {
     q: "Do you need water or power on-site?",
-    a: "No. We are fully self-contained and come equipped with everything we need. If water or power is available on-site it can help, but it is never required.",
+    a: "Some services can be self-contained, and some are better with water, power, shade, drainage, or indoor space. We confirm what is needed before the appointment.",
   },
   {
     q: "What happens if the weather is bad?",
-    a: "If weather prevents safe or effective service, we will reschedule at no additional cost. We will always communicate with you as early as possible.",
+    a: "If weather prevents safe or effective work, we reschedule. Exterior correction, coatings, aircraft work, and certain marine services need controlled conditions.",
   },
   {
-    q: "What if my boat has heavy mold or hasn't been cleaned in a long time?",
-    a: "Moderate or heavy condition usually needs a separate initial reset quote. Once the boat is cleaned up, ongoing maintenance pricing can be lower because each visit is more predictable.",
+    q: "What if the vehicle, boat, or aircraft is in rough condition?",
+    a: "Heavy mold, oxidation, staining, odor, pet hair, neglected interiors, or severe paint defects usually need an initial reset quote before maintenance pricing applies.",
   },
   {
     q: "When does payment happen?",
-    a: "The cleanest flow is a service summary email with embedded photos, a one-tap rating, and a secure Stripe invoice link. You review the work first, then pay the invoice through Stripe.",
+    a: "The cleanest flow is a service summary with photos, a quick review step, and a secure invoice link. You review the work first, then pay.",
   },
   {
     q: "What if I'm not satisfied?",
     a: "The post-service rating gives you an easy way to flag an issue before paying. If something is off, let us know and we will make it right.",
   },
   {
-    q: "Can Stripe handle invoicing for this?",
-    a: "Yes. Stripe can host the invoice payment page and handle receipts, payment status, saved customers, and payment methods. Boat Wash can keep the photo report and satisfaction check on our side, then link directly to the Stripe invoice for payment.",
+    q: "Do you offer recurring maintenance?",
+    a: "Yes. Recurring plans are available for boats, fleets, daily drivers, and other assets that need to stay consistently clean and protected.",
   },
 ];
 

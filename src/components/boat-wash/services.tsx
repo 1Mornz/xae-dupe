@@ -1,31 +1,15 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Reveal } from "./reveal";
+import { xaeServices } from "@/lib/xae-services";
 
 const featuredItems = [
-  "Vinyl and upholstery cleaning",
-  "Storage area mold/mildew care",
-  "Protective interior sealant",
-  "Full exterior wash and water spot removal",
-  "Post-wash protective treatment",
+  "Interior deep cleaning and material-safe treatment",
+  "Exterior wash, decontamination, and surface refinement",
+  "Paint, gel coat, brightwork, and trim protection",
+  "Maintenance plans for recurring care",
   "Before and after photo documentation",
-];
-
-const interiorItems = [
-  "Vinyl and upholstery cleaning",
-  "Storage area treatment",
-  "Mold and mildew cleanup",
-  "Protective sealant application",
-  "Surfaces dried before we leave",
-];
-
-const restorationItems = [
-  "Oxidation removal and polishing",
-  "Ceramic coating",
-  "Aluminum brightening and sealing (pontoons)",
-  "Waxing",
-  "Carpet extraction",
-  "Gel coat correction",
-  "Spring cleaning and storage prep quotes",
+  "Clear recommendations before add-on work",
 ];
 
 function ServiceList({ items }: { items: string[] }) {
@@ -62,9 +46,9 @@ export function Services() {
         </Reveal>
         <Reveal className="delay-100">
           <h2 className="mt-4 font-boat-head text-[clamp(2.7rem,5vw,4.5rem)] font-normal uppercase leading-[0.95] tracking-[0.03em] text-navy">
-            Clean, protected,
+            Every surface,
             <br />
-            and ready to go.
+            properly handled.
           </h2>
         </Reveal>
         <Reveal className="delay-200">
@@ -80,8 +64,8 @@ export function Services() {
                   aria-hidden
                 />
                 <Image
-                  src="/images/service-interior-exterior.png"
-                  alt="Freshly detailed boat interior and exterior at a marina"
+                  src="/images/xae-hero-detailing.png"
+                  alt="XAE Detailing service bay with aircraft, boat, and vehicle"
                   fill
                   className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 60vw"
@@ -89,63 +73,47 @@ export function Services() {
               </div>
               <div className="p-8">
                 <div className="mb-4 inline-block rounded-full border border-teal/28 bg-teal/10 px-3 py-1 text-[0.68rem] font-bold uppercase tracking-[0.15em] text-teal">
-                  Most Popular
+                  Full Detail
                 </div>
                 <h3 className="mb-3 font-boat-head text-[2rem] font-normal uppercase tracking-[0.03em] text-navy">
-                  Interior + Exterior
+                  Interior + Exterior Care
                 </h3>
                 <p className="mb-5 text-[0.92rem] leading-[1.7] text-boat-muted">
-                  A complete clean inside and out. Interior care for common mildew-prone areas, plus exterior
-                  washing and surface treatment. Most clients start here.
+                  A professional detailing service built around the asset in front of us: aircraft, boat, car,
+                  truck, SUV, or specialty vehicle. Most clients start here when they want a complete reset.
                 </p>
                 <ServiceList items={featuredItems} />
               </div>
             </article>
           </Reveal>
 
-          <Reveal className="delay-100">
+          {xaeServices.map((service, index) => (
+          <Reveal key={service.slug} className={index === 1 ? "delay-100" : index === 2 ? "delay-200" : ""}>
             <article className="overflow-hidden rounded-[18px] border border-teal/12 bg-white transition-[box-shadow,transform] duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_60px_rgba(31,17,12,0.14)]">
               <ServiceImage
-                src="/images/service-interior-only.png"
-                alt="Spotless boat seating and storage after interior detailing"
+                src={service.image}
+                alt={service.imageAlt}
               />
               <div className="p-8">
                 <div className="mb-4 inline-block rounded-full border border-teal/28 bg-teal/10 px-3 py-1 text-[0.68rem] font-bold uppercase tracking-[0.15em] text-teal">
-                  Interior
+                  {service.eyebrow}
                 </div>
                 <h3 className="mb-3 font-boat-head text-[2rem] font-normal uppercase tracking-[0.03em] text-navy">
-                  Interior Only
+                  {service.shortTitle}
                 </h3>
                 <p className="mb-5 text-[0.92rem] leading-[1.7] text-boat-muted">
-                  Focused on the spaces most prone to mold and mildew. Ideal for boats that stay dry on the
-                  outside but need regular interior care through the season.
+                  {service.heroCopy}
                 </p>
-                <ServiceList items={interiorItems} />
+                <Link
+                  href={`/services/${service.slug}`}
+                  className="mt-6 inline-flex rounded-full bg-navy px-5 py-3 text-[0.75rem] font-bold uppercase tracking-[0.16em] text-white transition-colors hover:bg-teal"
+                >
+                  View {service.shortTitle}
+                </Link>
               </div>
             </article>
           </Reveal>
-
-          <Reveal className="delay-200">
-            <article className="overflow-hidden rounded-[18px] border border-teal/12 bg-white transition-[box-shadow,transform] duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_60px_rgba(31,17,12,0.14)]">
-              <ServiceImage
-                src="/images/service-restoration-protection.png"
-                alt="Polished boat hull and brightened pontoon surface after restoration"
-              />
-              <div className="p-8">
-                <div className="mb-4 inline-block rounded-full border border-teal/28 bg-teal/10 px-3 py-1 text-[0.68rem] font-bold uppercase tracking-[0.15em] text-teal">
-                  Add-On Services
-                </div>
-                <h3 className="mb-3 font-boat-head text-[2rem] font-normal uppercase tracking-[0.03em] text-navy">
-                  Restoration &amp; Protection
-                </h3>
-                <p className="mb-5 text-[0.92rem] leading-[1.7] text-boat-muted">
-                  For boats that need more than a cleaning. Quoted separately and always approved before any
-                  work begins.
-                </p>
-                <ServiceList items={restorationItems} />
-              </div>
-            </article>
-          </Reveal>
+          ))}
         </div>
       </div>
     </section>

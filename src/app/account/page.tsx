@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { AccountAuth } from "@/components/boat-wash/account-auth";
 
 export const metadata: Metadata = {
-  title: "Account — Boat Wash LLC",
+  title: "Account — XAE Detailing",
   description: "Sign in or create an account to manage your visits and subscription.",
 };
 

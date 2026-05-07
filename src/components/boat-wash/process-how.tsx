@@ -19,26 +19,26 @@ export function ProcessHow() {
           {[
             {
               n: "01",
-              title: "You Request Service",
-              body: "Tell us your boat type, condition, location, access details, and preferred day. We'll confirm availability and pricing within one business day.",
+              title: "Tell Us What You Need",
+              body: "Share the asset type, condition, location, access details, and finish goals. We'll confirm availability and the right service scope.",
               delay: "",
             },
             {
               n: "02",
-              title: "We Confirm by Text",
-              body: "Before every visit you'll get a text to confirm, adjust service scope, or add any special requests. No app required.",
+              title: "We Scope the Detail",
+              body: "We confirm materials, sensitive areas, product choices, timing, and any add-ons before the work starts.",
               delay: "delay-100",
             },
             {
               n: "03",
-              title: "We Show Up and Work",
-              body: "You don't need to be present. As long as we have access, we handle everything and keep you updated along the way.",
+              title: "We Detail Carefully",
+              body: "Interior, exterior, correction, and protection work is completed with a controlled process matched to the surface.",
               delay: "delay-200",
             },
             {
               n: "04",
-              title: "You Review and Pay",
-              body: "After service you get photos, a work summary, a simple rating prompt, and a secure Stripe invoice link when everything looks right.",
+              title: "You Review the Finish",
+              body: "After service you get photos, a work summary, maintenance notes, and a simple path to approve the result.",
               delay: "delay-300",
             },
           ].map((card) => (

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { xaeServices } from "@/lib/xae-services";
 
 export function SiteFooter() {
   return (
@@ -7,51 +8,48 @@ export function SiteFooter() {
       <div className="mx-auto max-w-[1200px]">
         <div className="grid grid-cols-2 gap-8 border-b border-white/[0.07] pb-12 lg:grid-cols-[1.5fr_1fr_1fr_1fr] lg:gap-12">
           <div className="col-span-2 lg:col-span-1">
-            <Link href="/" className="mb-4 inline-flex" aria-label="Boat Wash home">
+            <Link href="/" className="mb-5 inline-flex" aria-label="XAE Detailing home">
               <Image
-                src="/images/boatwash-logo-source.png"
-                alt="Boat Wash logo"
-                width={1024}
-                height={1024}
-                className="h-[75px] w-auto"
+                src="/images/xae-logo.svg"
+                alt="XAE Detailing logo"
+                width={720}
+                height={220}
+                className="h-[72px] w-auto"
               />
             </Link>
             <p className="text-[0.85rem] leading-[1.7] text-white/35">
-              We handle the upkeep so your boat is always ready when you are. Mobile, subscription-based boat
-              cleaning for interior care, exterior washing, seasonal prep, and ongoing maintenance.
+              Professional detailing for aircraft, boats, cars, trucks, and specialty vehicles. Cleaned,
+              corrected, protected, and maintained with the right process for the surface.
             </p>
           </div>
           <div>
             <h5 className="mb-5 text-[0.72rem] font-bold uppercase tracking-[0.18em] text-white/40">Services</h5>
-            <Link href="#services" className="mb-2.5 block text-[0.85rem] text-white/50 transition-colors hover:text-white">
-              Interior Cleaning
-            </Link>
-            <Link href="#services" className="mb-2.5 block text-[0.85rem] text-white/50 transition-colors hover:text-white">
-              Exterior Cleaning
-            </Link>
-            <Link href="#services" className="mb-2.5 block text-[0.85rem] text-white/50 transition-colors hover:text-white">
-              Interior + Exterior
-            </Link>
-            <Link href="#services" className="mb-2.5 block text-[0.85rem] text-white/50 transition-colors hover:text-white">
-              Restoration Services
-            </Link>
-            <Link href="#services" className="mb-2.5 block text-[0.85rem] text-white/50 transition-colors hover:text-white">
-              Seasonal Prep
+            {xaeServices.map((service) => (
+              <Link
+                key={service.slug}
+                href={`/services/${service.slug}`}
+                className="mb-2.5 block text-[0.85rem] text-white/50 transition-colors hover:text-white"
+              >
+                {service.shortTitle}
+              </Link>
+            ))}
+            <Link href="/#services" className="mb-2.5 block text-[0.85rem] text-white/50 transition-colors hover:text-white">
+              Service Overview
             </Link>
           </div>
           <div>
-            <h5 className="mb-5 text-[0.72rem] font-bold uppercase tracking-[0.18em] text-white/40">Plans</h5>
+            <h5 className="mb-5 text-[0.72rem] font-bold uppercase tracking-[0.18em] text-white/40">Detailing</h5>
             <Link href="#pricing" className="mb-2.5 block text-[0.85rem] text-white/50 transition-colors hover:text-white">
-              Weekly
+              Interior Care
             </Link>
             <Link href="#pricing" className="mb-2.5 block text-[0.85rem] text-white/50 transition-colors hover:text-white">
-              Bi-Weekly
+              Exterior Wash
             </Link>
             <Link href="#pricing" className="mb-2.5 block text-[0.85rem] text-white/50 transition-colors hover:text-white">
-              Monthly
+              Correction
             </Link>
             <Link href="#pricing" className="mb-2.5 block text-[0.85rem] text-white/50 transition-colors hover:text-white">
-              Quarterly
+              Protection
             </Link>
           </div>
           <div>
@@ -68,8 +66,8 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="flex flex-col items-center justify-between gap-4 pt-8 text-center text-[0.78rem] text-white/20 lg:flex-row lg:text-left">
-          <span>© 2026 Boat Wash LLC. All rights reserved.</span>
-          <span>Mobile boat cleaning service.</span>
+          <span>© 2026 XAE Detailing. All rights reserved.</span>
+          <span>Professional detailing for planes, boats, and vehicles.</span>
         </div>
       </div>
     </footer>

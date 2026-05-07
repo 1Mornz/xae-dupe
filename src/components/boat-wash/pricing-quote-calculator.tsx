@@ -12,52 +12,52 @@ import {
 } from "@/lib/boat-wash-pricing";
 
 const serviceLabels: Record<ServiceType, string> = {
-  exterior: "Exterior wash",
+  exterior: "Exterior detail",
   interior: "Interior detail",
-  combo: "Full vessel (interior + exterior)",
-  spring_cleaning: "Spring cleaning",
-  storage_prep: "Storage prep",
+  combo: "Full detail (interior + exterior)",
+  spring_cleaning: "Initial reset detail",
+  storage_prep: "Protection / storage prep",
 };
 
 const boatTypeOptions = [
   { value: "", label: "Select an option" },
-  { value: "pontoon", label: "Pontoon" },
-  { value: "ski", label: "Ski" },
-  { value: "wakeboard", label: "Wakeboard" },
-  { value: "fishing", label: "Fishing" },
+  { value: "pontoon", label: "Boat / marine" },
+  { value: "ski", label: "Car / coupe / sedan" },
+  { value: "wakeboard", label: "Truck / SUV / specialty vehicle" },
+  { value: "fishing", label: "Aircraft / aviation" },
   { value: "other", label: "Other" },
 ] as const;
 
 const conditionOptions = [
   { value: "", label: "Select an option" },
-  { value: "good", label: "Good - just light dirt" },
-  { value: "moderate", label: "Moderate - some mildew or dirt" },
-  { value: "heavy", label: "Heavy - mold, mildew, and/or oxidation" },
+  { value: "good", label: "Good - light maintenance cleanup" },
+  { value: "moderate", label: "Moderate - visible buildup or staining" },
+  { value: "heavy", label: "Heavy - correction, odor, oxidation, or neglect" },
 ] as const;
 
 const flooringOptions = [
   { value: "", label: "Select an option" },
-  { value: "carpet", label: "Carpet" },
-  { value: "snap_in_carpet", label: "Carpet - snap in" },
-  { value: "vinyl", label: "Vinyl" },
-  { value: "teak", label: "Teak" },
+  { value: "carpet", label: "Carpet / fabric" },
+  { value: "snap_in_carpet", label: "Leather / premium upholstery" },
+  { value: "vinyl", label: "Vinyl / plastics" },
+  { value: "teak", label: "Wood / brightwork / specialty trim" },
   { value: "other", label: "Other" },
 ] as const;
 
 const locationOptions = [
   { value: "", label: "Select an option" },
-  { value: "in_water", label: "In water" },
-  { value: "lift", label: "Lift" },
-  { value: "trailer", label: "Trailer" },
-  { value: "marina", label: "Marina" },
-  { value: "storage_yard", label: "Storage yard" },
+  { value: "in_water", label: "Dock / slip" },
+  { value: "lift", label: "Hangar / facility" },
+  { value: "trailer", label: "Driveway / garage" },
+  { value: "marina", label: "Marina / ramp" },
+  { value: "storage_yard", label: "Storage yard / fleet lot" },
 ] as const;
 
 const coverageOptions = [
   { value: "", label: "Select an option" },
-  { value: "covered", label: "Covered" },
-  { value: "canopy", label: "Canopy" },
-  { value: "exposed", label: "Exposed" },
+  { value: "covered", label: "Indoor / covered" },
+  { value: "canopy", label: "Partial cover / shade" },
+  { value: "exposed", label: "Exposed outdoors" },
 ] as const;
 
 const scheduleOptions: {
@@ -68,7 +68,7 @@ const scheduleOptions: {
 }[] = [
   { id: "monthly", title: "Monthly", hint: "Steady upkeep" },
   { id: "bi_weekly", title: "Bi-weekly", hint: "Balanced care", popular: true },
-  { id: "weekly", title: "Weekly", hint: "High-use boats" },
+  { id: "weekly", title: "Weekly", hint: "High-use assets" },
   { id: "one_time", title: "One-time", hint: "Single visit" },
 ];
 
@@ -183,8 +183,8 @@ export function PricingQuoteCalculator() {
           </h3>
         </div>
         <p className="max-w-[26rem] text-[0.88rem] leading-[1.65] text-boat-muted">
-          A tailored maintenance figure based on your vessel and selections. Reset cleans, seasonal work, and
-          access issues are reviewed before we quote.
+          A tailored maintenance figure based on your asset and selections. Aircraft, heavy correction, coatings,
+          and specialty access are reviewed before we quote.
         </p>
       </div>
 
@@ -210,7 +210,7 @@ export function PricingQuoteCalculator() {
             </div>
             <div>
               <label htmlFor="quote-length" className={labelClass}>
-                Overall length (ft) <span className="text-teal">*</span>
+                Approx. length (ft) <span className="text-teal">*</span>
               </label>
               <input
                 id="quote-length"
@@ -238,7 +238,7 @@ export function PricingQuoteCalculator() {
               <div className="grid gap-6 sm:grid-cols-2">
                 <div>
                   <label htmlFor="quote-boat-type" className={labelClass}>
-                    Vessel type
+                    Asset type
                   </label>
                   <PremiumSelect
                     id="quote-boat-type"
@@ -254,7 +254,7 @@ export function PricingQuoteCalculator() {
                 </div>
                 <div>
                   <label htmlFor="quote-registration" className={labelClass}>
-                    Registration
+                    ID / registration
                   </label>
                   <input
                     id="quote-registration"
@@ -262,7 +262,7 @@ export function PricingQuoteCalculator() {
                     value={stateRegistration}
                     onChange={(e) => setStateRegistration(e.target.value)}
                     className={fieldSurface}
-                    placeholder="State registration (optional)"
+                    placeholder="Plate, tail number, registration (optional)"
                   />
                 </div>
               </div>
@@ -276,7 +276,7 @@ export function PricingQuoteCalculator() {
                   value={boatDescription}
                   onChange={(e) => setBoatDescription(e.target.value)}
                   className={`${fieldSurface} resize-y min-h-[80px] py-3 leading-relaxed`}
-                  placeholder="Hull color, make, notable features…"
+                  placeholder="Make, model, color, finish concerns, notable features..."
                 />
               </div>
               <div className="grid gap-6 sm:grid-cols-2">
@@ -298,7 +298,7 @@ export function PricingQuoteCalculator() {
                 </div>
                 <div>
                   <label htmlFor="quote-flooring" className={labelClass}>
-                    Decking / flooring
+                    Primary interior material
                   </label>
                   <PremiumSelect
                     id="quote-flooring"
@@ -316,7 +316,7 @@ export function PricingQuoteCalculator() {
               <div className="grid gap-6 sm:grid-cols-2">
                 <div>
                   <label htmlFor="quote-location" className={labelClass}>
-                    Berth / access
+                    Location / access
                   </label>
                   <PremiumSelect
                     id="quote-location"
@@ -350,7 +350,7 @@ export function PricingQuoteCalculator() {
               <div className="grid gap-6 sm:grid-cols-2">
                 <div>
                   <label htmlFor="quote-coverage" className={labelClass}>
-                    Mooring cover
+                    Work environment
                   </label>
                   <PremiumSelect
                     id="quote-coverage"
@@ -374,7 +374,7 @@ export function PricingQuoteCalculator() {
                     value={accessInstructions}
                     onChange={(e) => setAccessInstructions(e.target.value)}
                     className={`${fieldSurface} resize-y min-h-[80px] py-3 leading-relaxed`}
-                    placeholder="Gate codes, slip, storage yard or marina access rules..."
+                    placeholder="Gate codes, hangar, slip, garage, fleet lot, or facility rules..."
                   />
                 </div>
               </div>
@@ -411,8 +411,8 @@ export function PricingQuoteCalculator() {
                   {displayPrice}
                 </p>
                 <p className="mt-4 text-[0.8rem] leading-relaxed text-white/50">
-                  Maintenance estimate per visit. If the first visit needs a deeper reset, we will quote that
-                  separately and then move you to the lower upkeep rate.
+                  Maintenance estimate per visit. If the first visit needs correction, coating prep, or a deeper
+                  reset, we will quote that separately and then move you to the lower upkeep rate.
                 </p>
                 {result.estimate.minimum_applied ? (
                   <p className="mt-3 border-l-2 border-teal/70 pl-3 text-[0.78rem] leading-snug text-teal/95">
@@ -466,8 +466,8 @@ export function PricingQuoteCalculator() {
               Complete my booking
             </Link>
             <p className="mt-6 border-t border-white/[0.08] pt-5 text-[0.76rem] leading-relaxed text-white/38">
-              Estimates are non-binding until reviewed with your crew. Storage yards, marina rules, special access,
-              and unusual condition are always confirmed before work begins.
+              Estimates are non-binding until reviewed with your crew. Hangar rules, marina rules, special access,
+              correction work, and unusual condition are always confirmed before work begins.
             </p>
           </div>
         </aside>

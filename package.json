@@ -1,9 +1,9 @@
 {
-  "name": "boatwash",
+  "name": "xae-detailing",
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "sync:images": "cp assets/images/boatwash-logo-source.png assets/images/hero-marina-cleaning.png assets/images/service-interior-exterior.png assets/images/service-interior-only.png assets/images/service-restoration-protection.png public/images/",
+    "sync:images": "echo \"Generated XAE image assets live in public/images.\"",
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",

@@ -2,7 +2,7 @@ export type ServiceType = "interior" | "exterior" | "combo" | "spring_cleaning" 
 export type BoatType = "pontoon" | "ski" | "wakeboard" | "fishing" | "other" | "";
 export type BoatCondition = "good" | "moderate" | "heavy" | "";
 
-/** Visit cadence — per-visit deduction from the boat estimate (one-time uses $0 off). */
+/** Visit cadence — per-visit deduction from the maintenance estimate (one-time uses $0 off). */
 export type ScheduleFrequency = "monthly" | "bi_weekly" | "weekly" | "one_time";
 
 /** Per-visit dollar amount off the estimate: monthly $10, bi-weekly $20, weekly $30, one-time $0. */
@@ -23,7 +23,7 @@ const HIDDEN_PER_VISIT_ADD_ON: Record<ScheduleFrequency, number> = {
   one_time: 50,
 };
 
-/** Final per-visit price: boat estimate − cadence discount + hidden add-on (floored at $0). */
+/** Final per-visit price: base estimate minus cadence discount plus hidden add-on (floored at $0). */
 export function priceAfterScheduleDiscount(basePrice: number, frequency: ScheduleFrequency): number {
   const n =
     basePrice - CADENCE_PER_VISIT_DISCOUNT[frequency] + HIDDEN_PER_VISIT_ADD_ON[frequency];
@@ -109,7 +109,7 @@ export function estimatePrompt(
       status: "review",
       title: "Appointment quote",
       message:
-        "Seasonal services vary by condition, storage setup, and access. Request a quote and we can assess it without you needing to be present.",
+        "Reset and protection services vary by condition, storage setup, access, and finish goals. Request a quote and we can assess the right scope.",
     };
   }
   if (condition === "moderate" || condition === "heavy") {
@@ -123,12 +123,12 @@ export function estimatePrompt(
   const len = parseBoatLength(lengthInput);
   if (len.ok === false) {
     if (len.error === "empty") {
-      return { status: "prompt", message: "Enter your boat length in feet." };
+      return { status: "prompt", message: "Enter the approximate length in feet." };
     }
     if (len.error === "invalid") {
-      return { status: "prompt", message: "Enter a valid number for boat length." };
+      return { status: "prompt", message: "Enter a valid number for length." };
     }
-    return { status: "prompt", message: "Boat length must be greater than zero." };
+    return { status: "prompt", message: "Length must be greater than zero." };
   }
   return { status: "ready", estimate: computeQuote(len.value, service_type, boat_type) };
 }

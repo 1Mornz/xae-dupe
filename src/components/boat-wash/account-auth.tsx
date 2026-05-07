@@ -13,14 +13,14 @@ const labelClass =
   "mb-2 block text-[0.68rem] font-bold uppercase tracking-[0.18em] text-navy/55";
 
 const mockPlan = {
-  name: "Harbor Refresh",
+  name: "XAE Maintenance",
   status: "Active",
-  cadence: "Monthly interior + exterior wash",
+  cadence: "Monthly interior + exterior detail",
   nextService: "May 2, 2026",
   nextBilling: "May 1, 2026",
   amount: "$249 / month",
-  vessel: "30 ft center console",
-  marina: "Jefferson Beach Marina",
+  asset: "Full-size vehicle detail",
+  location: "Home garage",
 };
 
 const mockVisits = [
@@ -32,7 +32,7 @@ const mockVisits = [
 const mockActions = [
   "Pause service after the holiday weekend",
   "Update card on file once billing is connected",
-  "Request an add-on oxidation treatment",
+  "Request an add-on correction treatment",
 ];
 
 export function AccountAuth() {
@@ -201,7 +201,7 @@ export function AccountAuth() {
                     Subscription management
                   </p>
                   <h1 className="mt-3 font-boat-head text-[clamp(2.4rem,5vw,4.2rem)] uppercase leading-[0.92] tracking-[0.05em]">
-                    Dockside dashboard
+                    Detailing dashboard
                   </h1>
                   <p className="mt-3 max-w-xl text-[0.96rem] leading-relaxed text-white/80">
                     Signed in as {session.user.email}. The billing and schedule cards below are mocked for now so we can finalize the flow before live data is connected.
@@ -230,7 +230,7 @@ export function AccountAuth() {
                     Next service
                   </p>
                   <p className="mt-3 text-2xl font-semibold">{mockPlan.nextService}</p>
-                  <p className="mt-2 text-sm text-white/72">{mockPlan.marina}</p>
+                  <p className="mt-2 text-sm text-white/72">{mockPlan.location}</p>
                 </div>
                 <div className="rounded-[20px] border border-white/10 bg-white/8 p-5 backdrop-blur-sm">
                   <p className="text-[0.68rem] font-bold uppercase tracking-[0.18em] text-white/62">
@@ -261,15 +261,15 @@ export function AccountAuth() {
                 <dl className="mt-6 grid gap-4 sm:grid-cols-2">
                   <div className="rounded-[18px] bg-white p-4 shadow-[0_8px_20px_rgba(23,17,15,0.04)]">
                     <dt className="text-[0.7rem] font-bold uppercase tracking-[0.18em] text-navy/45">
-                      Vessel
+                      Asset
                     </dt>
-                    <dd className="mt-2 text-[1rem] font-semibold text-navy">{mockPlan.vessel}</dd>
+                    <dd className="mt-2 text-[1rem] font-semibold text-navy">{mockPlan.asset}</dd>
                   </div>
                   <div className="rounded-[18px] bg-white p-4 shadow-[0_8px_20px_rgba(23,17,15,0.04)]">
                     <dt className="text-[0.7rem] font-bold uppercase tracking-[0.18em] text-navy/45">
-                      Home marina
+                      Service location
                     </dt>
-                    <dd className="mt-2 text-[1rem] font-semibold text-navy">{mockPlan.marina}</dd>
+                    <dd className="mt-2 text-[1rem] font-semibold text-navy">{mockPlan.location}</dd>
                   </div>
                   <div className="rounded-[18px] bg-white p-4 shadow-[0_8px_20px_rgba(23,17,15,0.04)]">
                     <dt className="text-[0.7rem] font-bold uppercase tracking-[0.18em] text-navy/45">
@@ -352,7 +352,7 @@ export function AccountAuth() {
     <div className="mx-auto w-full max-w-[440px]">
       <div className="rounded-[20px] border border-navy/[0.07] bg-white p-8 shadow-[0_24px_48px_-12px_rgba(23,17,15,0.08)] md:p-10">
         <p className="text-[0.7rem] font-bold uppercase tracking-[0.22em] text-teal">
-          {isLogin ? "Welcome back" : "Join Boat Wash"}
+          {isLogin ? "Welcome back" : "Join XAE"}
         </p>
         <h1 className="mt-3 font-boat-head text-[clamp(2rem,4vw,2.75rem)] uppercase leading-[0.98] tracking-[0.04em] text-navy">
           {isLogin ? "Sign in" : "Create an account"}
@@ -360,7 +360,7 @@ export function AccountAuth() {
         <p className="mt-3 text-[0.9rem] leading-relaxed text-boat-muted">
           {isLogin
             ? "Access your dashboard to manage visits, billing, and subscription preferences."
-            : "Set up your profile to book service, manage your subscription, and keep your vessel on schedule."}
+            : "Set up your profile to book service, manage your plan, and keep your detail schedule organized."}
         </p>
 
         <form className="mt-8 space-y-5" onSubmit={handleSubmit} noValidate>
@@ -428,7 +428,7 @@ export function AccountAuth() {
         <p className="mt-8 text-center text-[0.88rem] text-boat-muted">
           {isLogin ? (
             <>
-              New to Boat Wash?{" "}
+              New to XAE?{" "}
               <Link
                 href="/account?mode=signup"
                 className="font-semibold text-teal underline decoration-teal/30 underline-offset-4 transition-colors hover:text-navy hover:decoration-navy/30"

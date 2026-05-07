@@ -40,11 +40,9 @@ export function Hero() {
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden
       >
-        <path d="M50 300 Q200 200 400 220 Q600 240 750 300 L750 340 L50 340 Z" fill="white" />
-        <path d="M200 220 L250 80 L350 80 L400 220" fill="white" />
-        <rect x="230" y="80" width="140" height="5" rx="2" fill="white" />
-        <line x1="280" y1="80" x2="280" y2="40" stroke="white" strokeWidth="4" />
-        <path d="M280 40 L380 80 L280 80 Z" fill="white" />
+        <path d="M70 305 C180 230 315 210 450 230 C575 248 675 278 760 330" stroke="white" strokeWidth="34" strokeLinecap="round" />
+        <path d="M110 235 C235 175 350 160 500 178 C615 192 700 220 760 255" stroke="white" strokeWidth="20" strokeLinecap="round" />
+        <path d="M170 150 C300 112 430 110 610 136" stroke="white" strokeWidth="14" strokeLinecap="round" />
       </svg>
 
       <div className="relative z-[2] mx-auto grid w-full max-w-[1200px] grid-cols-1 items-center gap-10 px-8 pb-24 pt-32 lg:grid-cols-[minmax(0,680px)_minmax(320px,460px)] lg:gap-14 lg:px-16 lg:pt-32">
@@ -52,16 +50,17 @@ export function Hero() {
           <div
             className="mb-8 inline-block rounded-full border border-teal/35 bg-teal/10 px-4 py-2 text-[0.72rem] font-bold uppercase tracking-[0.24em] text-teal animate-[fade-up_0.8s_cubic-bezier(0.25,0.46,0.45,0.94)_both]"
           >
-            Mobile Boat Cleaning Service
+            Plane, Boat, and Vehicle Detailing
           </div>
           <h1 className="max-w-[680px] font-boat-script text-[clamp(4.4rem,9vw,8.2rem)] font-bold leading-[0.9] tracking-[-0.03em] text-teal animate-[fade-up_0.8s_cubic-bezier(0.25,0.46,0.45,0.94)_0.15s_both]">
-            Your boat,
+            XAE Detailing,
             <br />
-            <em className="text-white/92 italic">always ready.</em>
+            <em className="text-white/92 italic">professionally finished.</em>
           </h1>
           <p className="mt-7 max-w-[500px] animate-[fade-up_0.8s_cubic-bezier(0.25,0.46,0.45,0.94)_0.3s_both] text-base leading-[1.85] text-white/68">
-            Subscription-based interior and exterior cleaning that helps keep mold, mildew, dirt, and water
-            spots from taking over. We come to you - dock, lift, marina, or trailer.
+            Professional detailing for aircraft, boats, cars, trucks, and specialty vehicles. We clean,
+            correct, protect, and maintain high-value surfaces with a careful process built around your
+            equipment, location, and finish goals.
           </p>
           <div className="mt-11 flex flex-wrap gap-4 animate-[fade-up_0.8s_cubic-bezier(0.25,0.46,0.45,0.94)_0.45s_both]">
             <Link
@@ -80,10 +79,10 @@ export function Hero() {
           <div className="mt-20 flex flex-wrap gap-12 animate-[fade-up_0.8s_cubic-bezier(0.25,0.46,0.45,0.94)_0.6s_both]">
             <div>
               <div className="font-boat-head text-[2.6rem] font-normal tracking-[0.03em] text-white">
-                25<span className="text-teal">%</span>
+                3<span className="text-teal">X</span>
               </div>
               <div className="mt-0.5 text-[0.76rem] uppercase tracking-[0.16em] text-white/40">
-                Weekly plan savings
+                Air, land, and water
               </div>
             </div>
             <div>
@@ -91,15 +90,15 @@ export function Hero() {
                 100<span className="text-teal">%</span>
               </div>
               <div className="mt-0.5 text-[0.76rem] uppercase tracking-[0.16em] text-white/40">
-                Mobile — we come to you
+                Detail-focused process
               </div>
             </div>
             <div>
               <div className="font-boat-head text-[2.6rem] font-normal tracking-[0.03em] text-white">
-                0<span className="text-teal">%</span>
+                1<span className="text-teal">:</span>1
               </div>
               <div className="mt-0.5 text-[0.76rem] uppercase tracking-[0.16em] text-white/40">
-                Effort required from you
+                Quoting and care plans
               </div>
             </div>
           </div>
@@ -121,8 +120,8 @@ export function Hero() {
               aria-hidden
             />
             <Image
-              src="/images/hero-marina-cleaning.png"
-              alt="Professional boat cleaning service at a calm marina"
+              src="/images/xae-hero-detailing.png"
+              alt="Professional XAE Detailing service bay with aircraft, boat, and vehicle"
               fill
               className="object-cover [object-position:64%_center]"
               sizes="(max-width: 1024px) 100vw, 460px"

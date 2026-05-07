@@ -26,12 +26,12 @@ export function CtaBand() {
       />
       <div className="relative z-[1] mx-auto max-w-[1200px]">
         <h2 className="mb-4 font-boat-script text-[clamp(3.1rem,6vw,5.1rem)] font-bold leading-[0.92] text-teal">
-          Ready for a boat that&apos;s
+          Ready for a detail that
           <br />
-          <em className="text-white/95 italic">always ready?</em>
+          <em className="text-white/95 italic">looks properly finished?</em>
         </h2>
         <p className="mx-auto mb-10 max-w-[480px] text-base leading-[1.7] text-white/55">
-          Tell us a little about your boat and we&apos;ll get back to you with a quote, usually same day.
+          Tell us what you want detailed and we&apos;ll get back to you with the right service scope and quote.
         </p>
 
         {!sent ? (
