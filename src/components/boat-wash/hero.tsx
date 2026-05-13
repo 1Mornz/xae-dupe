@@ -50,12 +50,10 @@ export function Hero() {
           <div
             className="mb-6 inline-block max-w-full rounded-full border border-teal/35 bg-teal/10 px-3.5 py-2 text-[0.64rem] font-bold uppercase tracking-[0.14em] text-teal animate-[fade-up_0.8s_cubic-bezier(0.25,0.46,0.45,0.94)_both] sm:mb-8 sm:px-4 sm:text-[0.72rem] sm:tracking-[0.24em]"
           >
-            Plane, Boat, and Vehicle Detailing
+            Aircraft, Boat, and Vehicle Detailing
           </div>
-          <h1 className="max-w-[680px] font-boat-script text-[clamp(3.25rem,16vw,8.2rem)] font-bold leading-[0.92] text-teal animate-[fade-up_0.8s_cubic-bezier(0.25,0.46,0.45,0.94)_0.15s_both] sm:leading-[0.9] sm:tracking-[-0.03em]">
-            XAE Detailing,
-            <br />
-            <em className="text-white/92 italic">professionally finished.</em>
+          <h1 className="max-w-[640px] font-boat-script text-[clamp(3rem,12vw,6.6rem)] font-bold italic leading-[0.9] text-white/92 animate-[fade-up_0.8s_cubic-bezier(0.25,0.46,0.45,0.94)_0.15s_both] sm:tracking-[-0.03em]">
+            professionally finished.
           </h1>
           <p className="mt-6 max-w-[500px] animate-[fade-up_0.8s_cubic-bezier(0.25,0.46,0.45,0.94)_0.3s_both] text-[0.95rem] leading-[1.75] text-white/68 sm:mt-7 sm:text-base sm:leading-[1.85]">
             Professional detailing for aircraft, boats, cars, trucks, and specialty vehicles. We clean,

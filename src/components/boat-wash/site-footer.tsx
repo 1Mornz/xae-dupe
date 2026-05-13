@@ -10,11 +10,11 @@ export function SiteFooter() {
           <div className="col-span-2 lg:col-span-1">
             <Link href="/" className="mb-5 inline-flex" aria-label="XAE Detailing home">
               <Image
-                src="/images/xae-logo.svg"
+                src="/images/xae-detailing-logo-horizontal-white.png"
                 alt="XAE Detailing logo"
-                width={720}
-                height={220}
-                className="h-[72px] w-auto"
+                width={580}
+                height={250}
+                className="h-[82px] w-auto"
               />
             </Link>
             <p className="text-[0.85rem] leading-[1.7] text-white/35">
@@ -39,16 +39,16 @@ export function SiteFooter() {
           </div>
           <div>
             <h5 className="mb-5 text-[0.72rem] font-bold uppercase tracking-[0.18em] text-white/40">Detailing</h5>
-            <Link href="#pricing" className="mb-2.5 block text-[0.85rem] text-white/50 transition-colors hover:text-white">
+            <Link href="/#services" className="mb-2.5 block text-[0.85rem] text-white/50 transition-colors hover:text-white">
               Interior Care
             </Link>
-            <Link href="#pricing" className="mb-2.5 block text-[0.85rem] text-white/50 transition-colors hover:text-white">
+            <Link href="/#services" className="mb-2.5 block text-[0.85rem] text-white/50 transition-colors hover:text-white">
               Exterior Wash
             </Link>
-            <Link href="#pricing" className="mb-2.5 block text-[0.85rem] text-white/50 transition-colors hover:text-white">
+            <Link href="/#services" className="mb-2.5 block text-[0.85rem] text-white/50 transition-colors hover:text-white">
               Correction
             </Link>
-            <Link href="#pricing" className="mb-2.5 block text-[0.85rem] text-white/50 transition-colors hover:text-white">
+            <Link href="/#services" className="mb-2.5 block text-[0.85rem] text-white/50 transition-colors hover:text-white">
               Protection
             </Link>
           </div>

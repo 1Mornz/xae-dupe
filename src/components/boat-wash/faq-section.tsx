@@ -36,7 +36,7 @@ const faqs: FaqItem[] = [
   },
   {
     q: "What if the vehicle, boat, or aircraft is in rough condition?",
-    a: "Heavy mold, oxidation, staining, odor, pet hair, neglected interiors, or severe paint defects usually need an initial reset quote before maintenance pricing applies.",
+    a: "Heavy mold, oxidation, staining, odor, pet hair, neglected interiors, or severe paint defects usually need an initial reset quote before a maintenance plan applies.",
   },
   {
     q: "When does payment happen?",
